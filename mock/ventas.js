@@ -1015,7 +1015,7 @@
         family: chartAxis === 'family' ? name : null}));
     return {
       instance_id: instance, company: 1, view: 'budget-participation-monthly', row_axis: rowAxis,
-      column_axis: columnAxis, chart_axis: chartAxis, path, chart, window: calendar,
+      column_axis: columnAxis, chart_axis: chartAxis, path, chart, window: calendar, period: interval(rows),
       context: Object.fromEntries(params), total: stats(rows), matrix_total: stats(display), column_totals: cells(display),
       columns: {rows: periods, total: allPeriods.length, size: columnSize, offset: columnOffset},
       matrix: {rows: groups.slice(offset, offset + size), total: groups.length, size, offset},
