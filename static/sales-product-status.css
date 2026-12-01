@@ -1,0 +1,12 @@
+#salesMain[data-product-status-view] #salesScope,
+body:has(#salesMain[data-product-status-view]:not([hidden])) :is(#salesBadge,#salesSourceBadge,#salesSidebarSource) { display: none !important; }
+#salesMain[data-product-status-view] .sales-general-scope { display: block; }
+.sales-product-status .client-state-filter-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+#product-state-sales + .client-state-table :is(th,td):nth-child(2),
+#product-state-sales + .client-state-table td:last-child { text-align: left; }
+.sales-product-status .client-state-track { position: relative; }
+.product-state-context-column { opacity: .28; }
+.product-state-selected-column { position: absolute; bottom: 0; }
+@media (max-width: 1450px) { .sales-product-status .client-state-filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1020px) { .sales-product-status .client-state-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 610px) { .sales-product-status .client-state-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

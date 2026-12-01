@@ -1,0 +1,30 @@
+.management-participation-results { display: grid; gap: 14px; min-width: 0; }
+.management-participation-results > .panel { min-width: 0; }
+.management-participation-tools, .management-participation-back {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.management-participation-back { justify-content: space-between; }
+.management-participation-back h3 { margin: 0 0 6px; }
+.management-participation-back p, .management-participation-results > .participation-base { margin: 0; }
+.management-participation-selection, .management-participation-scope { margin-block: 8px; }
+.management-participation-selection span { color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+.management-participation .participation-scroll { max-height: 34rem; }
+.management-participation .participation-row {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 4fr) var(--participation-value-width);
+}
+.management-participation .participation-entry[aria-pressed="true"] { background: #dfedf1; }
+.management-participation-table .finance-city-cross[aria-pressed="true"] { background: #dfedf1; }
+.management-participation .general-chart-card > h3 { margin-bottom: 9px; }
+.management-participation .management-participation-table { max-height: 560px; }
+.management-participation-table .general-matrix-table th[scope="colgroup"] { text-align: center; white-space: nowrap; }
+.management-participation-table .general-matrix-table td { min-width: 95px; }
+.management-participation .general-chart-viewport { max-width: 100%; }
+@media (max-width: 600px) {
+  .management-participation .participation-row {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.6fr) var(--participation-value-width);
+  }
+  .management-participation .participation-scroll { max-height: 29rem; }
+}

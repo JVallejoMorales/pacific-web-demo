@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="/pacific-web-demo/mock/transport.js"></script>
+<script src="/pacific-web-demo/mock/ventas.js"></script>
+<script src="/pacific-web-demo/mock/ventas-xlsx.js"></script>
+<script src="/pacific-web-demo/mock/ventas-adicionales.js"></script>
+<script src="/pacific-web-demo/mock/ventas-extra.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pacific: primera aplicación local de Compras e Importaciones. Modo de origen explícito y datos provisionales para revisión privada.">
+  <meta name="color-scheme" content="light">
+  <title>Pacific · Ventas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/pacific-web-demo/static/styles.css">
+  <script defer src="/pacific-web-demo/static/app.js"></script>
+<link rel="stylesheet" href="/pacific-web-demo/static/sales.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-general.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-comparatives.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-view-catalog.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-inline-filters.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-summary-visuals.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-quantity.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-family.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-participation.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-annual.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-invoices.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-ranking.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-receivables.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-account-clients.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-pareto.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-prevention.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-client-status.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-product-status.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-rotation.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-unit-family.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-month-to-month.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-factor.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-budget.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-map.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-finance-quantity.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-finance-matrix.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-management-integrator.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-management-summary.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-management-family.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-management-participation.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-budget-summary.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-budget-participation.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-budget-annual.css">
+<link rel="stylesheet" href="/pacific-web-demo/static/sales-budget-invoices.css">
+<script defer src="/pacific-web-demo/static/sales-general.js"></script>
+<script defer src="/pacific-web-demo/static/sales-view-filter-catalog.js"></script>
+<script defer src="/pacific-web-demo/static/sales-inline-filters.js"></script>
+<script defer src="/pacific-web-demo/static/sales-summary-visuals.js"></script>
+<script defer src="/pacific-web-demo/static/sales-quantity.js"></script>
+<script defer src="/pacific-web-demo/static/sales-comparatives.js"></script>
+<script defer src="/pacific-web-demo/static/sales-view-catalog.js"></script>
+<script defer src="/pacific-web-demo/static/sales-family.js"></script>
+<script defer src="/pacific-web-demo/static/sales-participation.js"></script>
+<script defer src="/pacific-web-demo/static/sales-annual.js"></script>
+<script defer src="/pacific-web-demo/static/sales-invoices.js"></script>
+<script defer src="/pacific-web-demo/static/sales-ranking.js"></script>
+<script defer src="/pacific-web-demo/static/sales-receivables.js"></script>
+<script defer src="/pacific-web-demo/static/sales-account-clients.js"></script>
+<script defer src="/pacific-web-demo/static/sales-pareto.js"></script>
+<script defer src="/pacific-web-demo/static/sales-prevention.js"></script>
+<script defer src="/pacific-web-demo/static/sales-client-status.js"></script>
+<script defer src="/pacific-web-demo/static/sales-rotation.js"></script>
+<script defer src="/pacific-web-demo/static/sales-unit-family.js"></script>
+<script defer src="/pacific-web-demo/static/sales-month-to-month.js"></script>
+<script defer src="/pacific-web-demo/static/sales-factor.js"></script>
+<script defer src="/pacific-web-demo/static/sales-budget.js"></script>
+<script defer src="/pacific-web-demo/static/sales-map.js"></script>
+<script defer src="/pacific-web-demo/static/sales-finance-quantity.js"></script>
+<script defer src="/pacific-web-demo/static/sales-finance-matrix.js"></script>
+<script defer src="/pacific-web-demo/static/sales-management-integrator.js"></script>
+<script defer src="/pacific-web-demo/static/sales-management-summary.js"></script>
+<script defer src="/pacific-web-demo/static/sales-management-family.js"></script>
+<script defer src="/pacific-web-demo/static/sales-management-participation.js"></script>
+<script defer src="/pacific-web-demo/static/sales-budget-summary.js"></script>
+<script defer src="/pacific-web-demo/static/sales-budget-participation.js"></script>
+<script defer src="/pacific-web-demo/static/sales-budget-annual.js"></script>
+<script defer src="/pacific-web-demo/static/local-workspace.js"></script>
+</head>
+<body>
+<a class="skip" href="#mainContent">Ir al contenido</a>
+<button class="backdrop-close" id="mobileBackdrop" aria-label="Cerrar menú"></button>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="/pacific-web-demo/static/assets/pacific-logo.png" alt="Pacific Mercado de Mar" width="83" height="83"><div class="brand-label">Inteligencia<br>de negocio</div></div>
+  <div class="nav-label eyebrow">Espacio de trabajo</div>
+  <nav class="nav-list" aria-label="Módulos">
+    <button class="nav-btn active" data-view="overview"><span data-icon="grid"></span>Compras e importaciones</button>
+    <a class="nav-btn" href="/pacific-web-demo/ventas/"><span data-icon="trend"></span>Ventas</a>
+    <a class="nav-btn" href="/pacific-web-demo/finanzas/"><span data-icon="wallet"></span>Finanzas</a>
+    <button class="nav-btn" data-future="Cumplimiento"><span data-icon="shield"></span>Cumplimiento <span class="sub">Después</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="sandbox-tag"><span class="dot"></span>Demostración</div><p id="sidebarSource">Datos de demostración</p></div>
+</aside>
+<div class="main" id="appMain">
+  <header class="topbar">
+    <button class="mobile-menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+    <div class="crumb"><span>Pacific</span><span>/</span><strong>Compras e Importaciones</strong></div>
+    <div class="top-right"><span class="pill demo" id="sourceBadge"><span class="dot"></span>Datos de demostración</span><button class="top-link" data-review>Origen y alcance</button><div class="avatar" id="companyAvatar" aria-label="Compañía por comprobar">—</div></div>
+  </header>
+  <main class="workspace" id="mainContent" tabindex="-1">
+    <div class="heading-row"><div><p class="eyebrow">Del origen a cada decisión</p><h1>Compras e importaciones</h1><p class="subtitle" id="scopeSubtitle">Comprobando compañía y periodo disponibles.</p></div><button class="btn ghost" data-review><span data-icon="info"></span>Origen <span>y alcance</span></button></div>
+    <div class="demo-note"><span data-icon="info"></span><span id="sourceNotice"><strong>Comprobando el origen de los datos.</strong> La fuente y sus límites se mostrarán antes de presentar resultados.</span><button class="text-btn" data-review>Ver alcance</button></div>
+    <form id="filterForm">
+      <div class="filters">
+        <div class="filter"><label for="year">Año</label><select id="year" disabled aria-describedby="periodHint"><option>Por comprobar</option></select></div>
+        <div class="filter"><label for="month">Mes</label><select id="month" disabled aria-describedby="periodHint"><option>Por comprobar</option></select></div>
+        <div class="filter"><label for="state">Estado DIM</label><select id="state" name="state"><option value="">Todos los estados</option><option value="Cumplido">Cumplido</option><option value="En elaboración">En elaboración</option></select></div>
+        <div class="filter"><label for="oc">Orden de compra</label><select id="oc" disabled aria-describedby="mappingHint"><option>Mapeo pendiente</option></select></div>
+        <button class="filter-reset" type="button" id="resetFilters"><span data-icon="reset"></span>Restablecer</button>
+      </div>
+      <details class="extra-filters" id="extraFilters"><summary><span data-icon="sliders"></span>Importación, bodega, proveedor y más filtros <span id="activeFilterCount"></span></summary>
+        <div class="extra-grid">
+          <div class="filter"><label for="import_id">Importación</label><select id="import_id" name="import_id"><option value="">Todas las importaciones</option></select></div>
+          <div class="filter"><label for="warehouse_id">Bodega de movimiento</label><select id="warehouse_id" name="warehouse_id"><option value="">Todas las bodegas</option></select></div>
+          <div class="filter"><label for="supplier_id">Proveedor</label><select id="supplier_id" name="supplier_id"><option value="">Todos los proveedores</option></select></div>
+          <div class="filter"><label for="article_id">Artículo</label><select id="article_id" name="article_id"><option value="">Todos los artículos</option></select></div>
+          <div class="filter"><label for="center">Centro de importación</label><select id="center" name="center"><option value="">Todos los centros</option></select></div>
+          <div class="filter"><label for="search" id="searchLabel">Buscar en los datos disponibles</label><input id="search" name="search" type="search" maxlength="120" placeholder="Documento, proveedor o artículo" autocomplete="off"></div>
+        </div>
+        <p id="mappingHint" class="filter-help">OC, Bod/DIM y Ref del reporte original siguen pendientes de mapeo. Los filtros de bodega y artículo de esta vista no sustituyen automáticamente esos controles.</p>
+      </details>
+    </form>
+    <div class="filter-meta" id="coreFilterMeta"><span id="periodHint">Comprobando el periodo y la fecha de referencia disponibles.</span><span id="resultMeta" role="status" aria-live="polite">Comprobando origen y alcance…</span></div>
+    <div class="filter-chips" id="filterChips" aria-label="Filtros activos"></div>
+    <nav class="tabs" aria-label="Vistas de análisis">
+      <button class="tab active" data-view="overview" aria-current="page">Resumen</button>
+      <button class="tab" data-view="documents">Documentos DIM <span class="badge-num" id="countBadge">—</span></button>
+      <button class="tab" data-view="suppliers">Proveedores</button>
+      <button class="tab" data-view="articles">Artículos</button>
+      <button class="tab" data-view="tracking">Seguimiento</button>
+    </nav>
+    <div id="errorBox" class="error-box" role="alert" hidden></div>
+    <section id="view" aria-label="Contenido de la vista" aria-busy="true"><div class="loading-state"><span class="loading-dot"></span>Consultando la API local…</div></section>
+    <footer class="footer"><span id="footerSource">PACIFIC · Primera versión local · No publicado</span><button class="text-btn" id="reloadView">Recargar vista local</button></footer>
+  </main>
+</div>
+<div class="overlay" id="overlay"><section class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1"><div id="drawerContent"></div></section></div>
+<noscript><div class="noscript-note">Esta aplicación requiere JavaScript para consultar la API local y aplicar los filtros. No muestra datos mientras esté desactivado.</div></noscript>
+</body>
+</html>

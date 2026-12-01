@@ -1,0 +1,25 @@
+.budget-annual-unit { display: inline-flex; gap: .35rem; align-items: center; }
+.budget-annual-unit .general-unit-toggle { min-width: 1.6rem; justify-content: center; }
+.budget-annual-monthly { display: grid; gap: .7rem; min-width: 0; }
+.budget-annual .annual-seller.budget-annual-bar {
+  width: 100%; border: 0; border-radius: .45rem; color: inherit;
+  background: transparent; text-align: left; font: inherit; cursor: pointer;
+}
+.budget-annual [aria-pressed="true"]:is(.text-btn,.budget-annual-bar) { color: var(--navy); background: #eef4fa; }
+.budget-annual-bar:focus-visible,.budget-annual-unit button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.budget-annual .annual-table-scroll { max-height: 22rem; }
+.budget-annual .general-context { margin-bottom: .5rem; }
+.budget-annual .annual-seller-amounts { text-align: right; }
+.budget-annual .budget-participation-actions:not(:empty) { margin-bottom: .75rem; }
+.ranking-chart-bar.budget-rank-cross::after { opacity: .35; }
+.budget-rank-bar-focus {
+  position: absolute; z-index: 1; inset-inline: 15%; pointer-events: none;
+  bottom: var(--budget-rank-start); height: var(--budget-rank-length);
+  border-radius: 3px 3px 0 0; background: var(--ranking-ink);
+}
+@media (min-width: 1560px) {
+  .budget-annual-monthly { grid-template-columns: minmax(19rem, 1.35fr) minmax(12rem, 1fr); }
+  .budget-annual-monthly .annual-table-scroll :is(th, td) { padding-inline: .5rem; }
+  .budget-annual-month-chart .budget-annual-bar { grid-template-columns: minmax(4rem, 0.8fr) minmax(4rem, 1fr); }
+  .budget-annual-month-chart .annual-seller-amounts { display: none; }
+}

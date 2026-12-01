@@ -1,0 +1,26 @@
+.management-summary .finance-filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.management-summary-cards.sales-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; }
+.management-summary-cards .sales-value { white-space: nowrap; }
+.management-summary [aria-labelledby="management-summary-ranking"] { margin-top: 14px; }
+.management-summary .general-matrix-table { min-width: max(100%, 670px); }
+.management-summary .general-matrix-table tr > th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 180px;
+  white-space: normal;
+}
+.management-summary .finance-quantity-tree-label { padding-inline-start: calc(var(--management-level, 0) * 16px); }
+.management-summary .finance-city-cross { white-space: break-spaces; overflow-wrap: anywhere; }
+.management-summary .general-matrix-table td .finance-city-cross { white-space: nowrap; }
+.management-summary-selection { margin-block: 6px 12px; }
+.management-summary .general-chart-group[aria-pressed="true"] .general-chart-highlight {
+  fill: #dfedf1;
+  stroke: var(--teal);
+}
+.management-summary .general-chart-viewport { max-width: 100%; }
+@media (max-width: 590px) {
+  .management-summary .finance-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .management-summary .finance-filter:nth-child(2) .finance-filter-popup { left: auto; right: 0; }
+  .management-summary-cards.sales-kpis { grid-template-columns: 1fr; }
+  .management-summary .general-matrix-table tr > th:first-child { min-width: 140px; max-width: 172px; }
+}

@@ -1,0 +1,35 @@
+#salesMain[data-unit-family-view] #salesScope,
+body:has(#salesMain[data-unit-family-view]:not([hidden])) :is(#salesBadge,#salesSourceBadge,#salesSidebarSource) { display: none !important; }
+#salesMain[data-unit-family-view] .sales-general-scope { display: block; }
+.unit-family-filters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.sales-unit-family > .general-context { margin-block: 12px; }
+.unit-family-status:empty, .unit-family-panels[hidden] { display: none; }
+.unit-family-status { color: var(--muted); font-size: 12px; }
+.unit-family-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 14px; }
+.unit-family-panels > * { min-width: 0; }
+.unit-family-panels .client-state-table { max-height: 29rem; }
+.unit-family-panels .client-state-table th[scope="row"] { min-width: 9.5rem; }
+.unit-family-panels .client-state-table td { white-space: nowrap; }
+.unit-family-parent { display: flex; gap: 4px; align-items: baseline; }
+.unit-family-expand { min-width: 18px; }
+.unit-family-child th { padding-inline-start: 28px; }
+.unit-family-panels tr.is-current > * { background: #edf3f6; }
+.unit-family-panels .text-btn { overflow-wrap: anywhere; }
+.unit-family-chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 16px; margin-bottom: 12px; }
+.unit-family-chart-controls label { display: grid; align-items: center; gap: 5px; font-size: 12px; }
+.unit-family-chart-controls select { min-height: 32px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface, #fff); color: var(--navy); font: inherit; }
+.unit-family-drill button { min-height: 32px; text-align: start; }
+.sales-unit-family .general-donut { grid-template-columns: minmax(0, 1fr) minmax(125px, .7fr); }
+.sales-unit-family .general-donut-figure { grid-row: auto; }
+.sales-unit-family .general-donut-slice.is-muted { opacity: .25; }
+.sales-unit-family .general-donut-info .general-seller-legend { max-height: 19rem; }
+@media (max-width: 1480px) { .unit-family-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1170px) {
+  .unit-family-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .unit-family-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .unit-family-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sales-unit-family .general-donut { grid-template-columns: minmax(0, 1fr); }
+  .sales-unit-family .general-donut-figure { grid-row: 1; }
+}

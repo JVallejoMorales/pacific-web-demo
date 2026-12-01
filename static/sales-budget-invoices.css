@@ -1,0 +1,18 @@
+.budget-invoice-view .invoice-panels > :last-child { grid-column: auto; }
+.invoice-active-selection { margin-block-end: 12px; }
+.invoice-row-controls { display: inline-flex; align-items: center; gap: .4rem; }
+.invoice-row-controls .invoice-pick { text-align: start; overflow-wrap: anywhere; }
+.budget-invoice-view .invoice-pick { color: inherit; }
+.budget-invoice-view :is(.invoice-pick, .invoice-bar)[aria-pressed="true"] {
+  background: #eaf1f5; color: var(--navy);
+}
+.invoice-bar.invoice-cross-bar::after { opacity: .3; }
+.invoice-highlight {
+  position: absolute; z-index: 1; inset: 2px auto 2px 0; min-width: 2px;
+  width: var(--invoice-highlight-size); border-radius: 3px; background: var(--invoice-series); pointer-events: none;
+}
+.invoice-months .invoice-bar { height: 1.4rem; }
+.invoice-months .invoice-seller { grid-template-columns: minmax(5rem, .75fr) minmax(3rem, 2.25fr) 3rem; }
+@media (pointer: coarse) {
+  .invoice-months .invoice-bar { height: 26px; }
+}

@@ -1,0 +1,5 @@
+#situacionField-situacion_anio .finance-unit-options {
+  position: static;
+  max-height: min(17rem, 55dvh);
+  margin-top: 3px;
+}

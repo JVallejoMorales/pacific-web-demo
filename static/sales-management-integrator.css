@@ -1,0 +1,45 @@
+.management-integrator .finance-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.management-integrator .finance-filter:nth-child(3) .finance-filter-popup { left: auto; right: 0; }
+.management-integrator-select-all {
+  display: flex;
+  gap: 8px;
+  margin-block: 5px;
+  align-items: center;
+}
+.management-integrator-kpis.sales-kpis {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+.management-integrator-kpis .sales-value { white-space: nowrap; }
+.management-integrator .general-matrix-table { table-layout: auto; }
+.management-integrator .general-matrix-table tbody th { vertical-align: top; }
+.management-integrator .general-matrix-table thead th:first-child,
+.management-integrator .general-matrix-table tbody th:first-child,
+.management-integrator .general-matrix-table tfoot th:first-child {
+  width: 155px;
+  min-width: 135px;
+  position: sticky;
+  left: 0;
+}
+.management-integrator .general-matrix-table :is(thead, tbody, tfoot) th:nth-child(2) { min-width: 155px; }
+.management-integrator .general-matrix-table :is(thead, tbody, tfoot) th:nth-child(3) { min-width: 195px; }
+.management-integrator .general-matrix-table [data-pick] { white-space: break-spaces; overflow-wrap: anywhere; }
+.management-integrator .general-matrix-table td [data-pick] { white-space: nowrap; }
+.management-integrator .management-integrator-client > :is(th, td) {
+  background: #f4f7f8;
+  font-weight: 700;
+}
+.management-integrator .management-integrator-unit > :is(th, td) { font-weight: 700; }
+.management-integrator .management-integrator-selection { margin-block: 6px 10px; }
+.management-integrator .management-integrator-selection .general-context { margin: 0; }
+.management-integrator-more { margin-top: 10px; }
+@media (max-width: 590px) {
+  .management-integrator .finance-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .management-integrator .finance-filter:nth-child(2) .finance-filter-popup { left: auto; right: 0; }
+  .management-integrator .finance-filter:nth-child(3) .finance-filter-popup { left: 0; right: auto; }
+  .management-integrator-kpis.sales-kpis { grid-template-columns: 1fr; }
+  .management-integrator .general-matrix-table :is(thead, tbody, tfoot) th:first-child {
+    width: 118px;
+    min-width: 105px;
+  }
+}

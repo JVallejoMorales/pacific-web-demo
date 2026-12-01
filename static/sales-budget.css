@@ -1,0 +1,114 @@
+.sales-budget[hidden], .sales-budget [hidden] { display: none !important; }
+.sales-budget {
+  min-width: 0;
+  margin-block: 14px;
+}
+.sales-budget .budget-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.sales-budget .budget-filters > :last-child { grid-column: span 2; }
+.sales-budget fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--border, #d7e0e5);
+  border-radius: 8px;
+}
+.sales-budget .client-state-options { max-height: 120px; }
+.sales-budget .budget-calendar, .sales-budget .budget-calendar-children {
+  display: grid;
+  gap: 5px;
+}
+.sales-budget .budget-calendar-children { margin: 5px 0 6px 14px; }
+.sales-budget .budget-calendar summary label { display: inline-flex; }
+.sales-budget .budget-calendar summary { cursor: pointer; }
+.sales-budget .budget-notice:empty { display: none; }
+.sales-budget .general-context { margin: 12px 0 14px; }
+.sales-budget .budget-column-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--muted, #546579);
+  font-size: .875rem;
+}
+.sales-budget select {
+  min-width: 9rem;
+  padding: .45rem .65rem;
+  color: var(--ink, #20334d);
+  background: #fff;
+  border: 1px solid var(--border, #d7e0e5);
+  border-radius: 6px;
+  font: inherit;
+}
+.sales-budget .annual-table-scroll { max-height: min(500px, 65vh); }
+.sales-budget table { width: 100%; min-width: 900px; white-space: nowrap; }
+.sales-budget thead, .sales-budget tfoot {
+  position: sticky;
+  z-index: 2;
+}
+.sales-budget thead { top: 0; }
+.sales-budget tfoot { bottom: 0; }
+.sales-budget thead th { background: #f3f7f9; }
+.sales-budget thead tr:first-child th[colspan] { text-align: center; }
+.sales-budget thead th[rowspan], .sales-budget tbody th, .sales-budget tfoot th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+}
+.sales-budget tbody th { background: #fff; }
+.sales-budget thead .budget-subtotal, .sales-budget tfoot th, .sales-budget tfoot td { background: #eaf2f3; }
+.sales-budget tfoot th, .sales-budget tfoot td { font-weight: 700; }
+.sales-budget .budget-row th { padding-left: calc(12px + var(--budget-depth) * 15px); }
+.sales-budget .budget-expand { color: var(--ink, #20334d); }
+.sales-budget .budget-low { color: #ae3040; }
+.sales-budget .budget-warn { color: #8a5306; }
+.sales-budget .budget-good { color: #277044; }
+.sales-budget .budget-high { color: #283f75; }
+.sales-budget .quantity-card > .btn { margin-top: 10px; }
+
+#salesMain:has([data-management-budget-execution]:not([hidden])) #salesScope { display: none; }
+#salesMain:has([data-management-budget-execution]:not([hidden])) .sales-general-scope { display: block; }
+[data-management-budget-execution] .budget-filters > :last-child { grid-column: auto; }
+[data-management-budget-execution] .budget-filter-context {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+[data-management-budget-execution] .sales-kpis { margin-bottom: 14px; }
+[data-management-budget-execution] [data-budget-cell][aria-pressed="true"] {
+  background: #eaf2f3;
+  border-radius: 4px;
+}
+[data-management-budget-execution] .budget-growth-negative::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-inline-end: .45em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: .08em;
+}
+[data-management-budget-execution] thead tr:first-child th[scope="colgroup"]:not([rowspan]) { text-align: left; }
+[data-management-budget-execution] thead th[rowspan][scope="colgroup"] {
+  position: static;
+  text-align: center;
+  max-width: none;
+}
+
+@media (max-width: 1050px) {
+  .sales-budget .budget-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sales-budget .budget-filters { grid-template-columns: minmax(0, 1fr); }
+  .sales-budget .budget-filters > :last-child { grid-column: auto; }
+  .sales-budget .budget-column-selector { flex-wrap: wrap; }
+  .sales-budget tbody th, .sales-budget tfoot th, .sales-budget thead th[rowspan] {
+    max-width: 155px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

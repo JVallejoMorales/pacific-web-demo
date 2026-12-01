@@ -1,0 +1,14 @@
+.sales-workspace[data-sales-comparison] > #salesResults { display: none !important; }
+.sales-comparison .comparison-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.sales-comparison .comparison-actions[hidden] { display: none; }
+.sales-comparison .comparison-value { display: grid; grid-template-columns: minmax(4rem, 1fr) auto; align-items: center; gap: 8px; }
+.sales-comparison .comparison-track { display: block; position: relative; background: var(--bg); height: 7px; border-radius: 4px; }
+.sales-comparison .comparison-track::before { content: ''; position: absolute; height: 100%; width: 1px; left: 50%; background: var(--line); }
+.sales-comparison .comparison-bar { position: absolute; height: 100%; background: var(--navy); border-radius: 4px; }
+.sales-comparison .comparison-bar.comparison-prior { background: var(--orange); }
+.sales-comparison .comparison-value > span:last-child { min-width: 7.6rem; text-align: right; }
+.sales-comparison .text-btn[aria-pressed="true"] { font-weight: 700; }
+@media (max-width: 560px) {
+  .sales-comparison .comparison-value { grid-template-columns: auto; gap: 4px; }
+  .sales-comparison .comparison-value > span:last-child { min-width: 0; }
+}

@@ -1,0 +1,7 @@
+#directionFilters:not([hidden]) {
+  display: contents;
+}
+
+#directionKpiTable thead th {
+  white-space: normal;
+}

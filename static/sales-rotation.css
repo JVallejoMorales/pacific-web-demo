@@ -1,0 +1,54 @@
+#salesMain[data-rotation-view] #salesScope,
+body:has(#salesMain[data-rotation-view]:not([hidden])) :is(#salesBadge,#salesSourceBadge,#salesSidebarSource) { display: none !important; }
+#salesMain[data-rotation-view] .sales-general-scope { display: block; }
+.rotation-filters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.rotation-month { display: block; margin-block: 3px 6px; font-size: 12px; }
+.rotation-month input { display: block; width: 100%; min-height: 28px; border: 1px solid var(--line); border-radius: 4px; padding: 4px 7px; font: inherit; }
+.sales-rotation > .general-context { margin-block: 12px; }
+.rotation-notice:empty, .rotation-panels[hidden] { display: none; }
+.rotation-notice { color: var(--muted); font-size: 12px; }
+.rotation-panels { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 14px; }
+.rotation-panels > * { min-width: 0; }
+:is([aria-labelledby="rotation-chart"], [aria-labelledby="finance-rotation-chart"], [aria-labelledby="management-rotation-chart"], [aria-labelledby="budget-rotation-chart"]) { grid-column: 2; grid-row: 1 / span 2; }
+.sales-rotation .client-state-table { max-height: 22rem; }
+.sales-rotation .client-state-table .text-btn { text-align: inherit; }
+.sales-rotation .client-state-table th[scope="row"] { min-width: 12.5rem; }
+.sales-rotation .client-state-table td { white-space: nowrap; }
+.sales-rotation .client-state-table th[scope="col"] { white-space: normal; }
+:is(#rotation-stock, #finance-rotation-stock, #management-rotation-stock, #budget-rotation-stock) + .client-state-table :is(th, td) { padding-inline: 8px; }
+.rotation-product { display: flex; gap: 5px; align-items: baseline; }
+.rotation-child th { padding-inline-start: 26px; }
+.rotation-expand { min-width: 18px; }
+.rotation-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 11px; padding: 0; color: var(--muted); font-size: 11px; list-style: none; }
+.rotation-legend li::before { display: inline-block; width: 9px; height: 9px; margin-inline-end: 5px; border-radius: 50%; background: var(--stock-mark); content: ''; }
+.sales-rotation [data-level="0"] { --stock-mark: #b44545; --stock-fill: #faecec; }
+.sales-rotation [data-level="1"] { --stock-mark: #b68130; --stock-fill: #fbf3e4; }
+.sales-rotation [data-level="2"] { --stock-mark: #347c6d; --stock-fill: #eaf4f0; }
+.sales-rotation td[data-level] { background: var(--stock-fill); }
+.rotation-no-sales { color: var(--teal); }
+.rotation-bars { max-height: 53rem; overflow: auto; }
+.rotation-bar { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(45px, 1fr) auto; align-items: center; gap: 7px; width: 100%; min-height: 31px; padding: 5px; border: 0; border-bottom: 1px dashed var(--line); background: transparent; color: var(--navy); cursor: pointer; text-align: start; font: inherit; font-size: 11px; }
+.rotation-bar:hover, .rotation-bar:focus-visible, .rotation-bar[aria-pressed="true"] { background: #edf3f6; }
+.rotation-client { overflow-wrap: anywhere; }
+.rotation-track { position: relative; height: 9px; overflow: hidden; border-radius: 3px; background: #edf2f5; }
+.rotation-track::after { position: absolute; left: var(--zero); top: 0; bottom: 0; border-inline-start: 1px solid var(--line); content: ''; }
+.rotation-track > span { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--navy); }
+.rotation-bar.has-selection .rotation-bar-base { opacity: .24; }
+.rotation-value { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+:is([data-rotation="finance"], [data-rotation="management"], [data-rotation="budget"]) .rotation-bar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "client value" "track track";
+  gap: 4px 8px;
+  padding-block: 7px;
+}
+:is([data-rotation="finance"], [data-rotation="management"], [data-rotation="budget"]) .rotation-client { grid-area: client; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is([data-rotation="finance"], [data-rotation="management"], [data-rotation="budget"]) .rotation-track { grid-area: track; }
+:is([data-rotation="finance"], [data-rotation="management"], [data-rotation="budget"]) .rotation-value { grid-area: value; }
+@media (max-width: 1450px) { .rotation-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1020px) {
+  .rotation-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rotation-panels { grid-template-columns: minmax(0, 1fr); }
+  :is([aria-labelledby="rotation-chart"], [aria-labelledby="finance-rotation-chart"], [aria-labelledby="management-rotation-chart"], [aria-labelledby="budget-rotation-chart"]) { grid-column: auto; grid-row: auto; }
+  .rotation-bars { max-height: 24rem; }
+}
+@media (max-width: 610px) { .rotation-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

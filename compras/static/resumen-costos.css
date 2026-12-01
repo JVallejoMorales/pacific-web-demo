@@ -1,0 +1,14 @@
+@import url("/pacific-web-demo/compras/static/comparativo-dim.css");
+
+.costs-workspace .cmp-panel tr[data-kind="month"] {
+  background: var(--surface-soft, #f3f6f7);
+}
+
+.costs-workspace .cmp-panel tr[data-kind="year"] {
+  background: var(--surface-soft, #f3f6f7);
+  font-weight: 700;
+}
+
+.costs-matrix-toggle {
+  margin-inline-end: .5rem;
+}

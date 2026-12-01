@@ -1,0 +1,100 @@
+#exchangeContent {
+  min-width: 0;
+}
+
+#exchangeFilters[hidden], #exchangeContent[hidden] {
+  display: none;
+}
+
+#exchangeFilters {
+  display: contents;
+}
+
+.exchange-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-block-end: 15px;
+}
+
+.exchange-grid > section {
+  min-width: 0;
+  margin: 0;
+}
+
+.exchange-grid .finance-panel-head {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.exchange-table-wrap {
+  max-height: 23rem;
+  overflow: auto;
+}
+
+.exchange-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.exchange-table th, .exchange-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 12px;
+}
+
+.exchange-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.exchange-table thead th {
+  background: #f5f8f9;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.exchange-table :is(td, th):not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.exchange-table :is(th, td):first-child {
+  min-width: 8rem;
+  text-align: left;
+}
+
+.exchange-table .exchange-row-label {
+  max-width: 28rem;
+  padding-inline-start: calc(12px + 15px * var(--exchange-depth));
+  overflow-wrap: anywhere;
+}
+
+.exchange-table .finance-account-toggle {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.exchange-table .finance-account-toggle span {
+  flex: 0 0 auto;
+}
+
+.exchange-plot.general-ranking-chart, .exchange-empty {
+  padding: 0 12px 12px;
+}
+
+#exchangeCut {
+  margin: 0 0 10px;
+}
+
+#exchangeDrillStatus:empty {
+  display: none;
+}
+
+@media (max-width: 1250px) {
+  .exchange-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

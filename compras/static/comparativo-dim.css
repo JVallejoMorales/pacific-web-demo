@@ -1,0 +1,94 @@
+@import url("/pacific-web-demo/static/sales-inline-filters.css");
+@import url("/pacific-web-demo/finanzas/static/finance-filter-dropdown.css");
+
+.cmp-workspace .cmp-filters { margin-bottom: 18px; }
+
+.cmp-filter-options input[type="search"] {
+  width: calc(100% - 16px);
+  margin: 4px 8px 6px;
+}
+
+.cmp-article-tree {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cmp-article-tree .cmp-article-tree {
+  padding-inline-start: 20px;
+}
+
+.cmp-article-option {
+  display: flex;
+  align-items: center;
+}
+
+.cmp-article-toggle {
+  border: 0;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cmp-indicators {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
+.cmp-indicators > div {
+  padding: 12px 14px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.cmp-indicators dd {
+  margin: 5px 0 0;
+  font-weight: 700;
+}
+
+.cmp-workspace .cmp-panel {
+  margin-block: 12px;
+}
+
+.cmp-panel .dim-table-wrap {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.cmp-panel .dim-table :is(td, th) {
+  white-space: nowrap;
+}
+
+.cmp-panel .dim-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.cmp-panel .dim-table th[scope="row"] {
+  text-align: start;
+}
+
+.cmp-panel .dim-table tfoot {
+  font-weight: 700;
+  background: var(--surface, #fff);
+}
+
+.cmp-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.cmp-pagination [data-range] {
+  margin-inline-end: auto;
+}

@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="/pacific-web-demo/mock/transport.js"></script>
+<script src="/pacific-web-demo/mock/finanzas.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pacific · Finanzas</title>
+  <script src="/pacific-web-demo/finanzas/static/demo-vista.js" data-finance-shell="direccion"></script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/styles.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/sales.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/sales-view-catalog.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/sales-inline-filters.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/sales-summary-visuals.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance.css">
+  <script defer src="/pacific-web-demo/finanzas/static/sales-view-catalog.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/sales-summary-visuals.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-cost-variation-h391.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-comer-fin-h399.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-comer-fin-h399.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-sales-detail-h408.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-ledger-detail-h410.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-position-h433.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-position-h432.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-cxp-h441.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-filter-dropdown.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-filter-dropdown-h459.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-cxp-bancos-h447.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-cxp-bancos-h447.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-diferencia-cambio-h453.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-diferencia-cambio-h453.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-variaciones-gastos-h455.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-variaciones-gastos-h456.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-ejecucion-gastos-h458.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-ejecucion-gastos-h458.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-presupuesto-nomina-h459.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-presupuesto-nomina-h459.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-ppto-cc-h460.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-ppto-cc-h460.js"></script>
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-er-direccion-h461.css">
+  <script defer src="/pacific-web-demo/finanzas/static/finance-er-presupuesto-direccion.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-er-direccion-h461.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-er-ppto-direccion-h464.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-bl-direccion-h466.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-ppto-un-h471.js"></script>
+  <script defer src="/pacific-web-demo/finanzas/static/finance-h461.js"></script>
+</head>
+<body class="sales-page finance-workspace">
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+  <symbol id="fin-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="fin-sales" viewBox="0 0 24 24"><path d="M3 18l6-6 4 4 8-9m-6 0h6v6"/></symbol>
+  <symbol id="fin-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 10h5v4h-5a2 2 0 0 1 0-4zM6 8h5"/></symbol>
+  <symbol id="fin-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9zM9 12l2 2 4-4"/></symbol>
+  <symbol id="fin-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+<a class="skip" href="#mainContent">Ir al contenido</a>
+<button class="backdrop-close" id="financeNavBackdrop" aria-label="Cerrar menú" hidden></button>
+<aside class="sidebar" id="financeSidebar">
+  <div class="brand"><img src="/pacific-web-demo/finanzas/static/assets/pacific-logo.png" alt="Pacific Mercado de Mar" width="83" height="83"><div class="brand-label">Inteligencia<br>de negocio</div></div>
+  <div class="nav-label eyebrow">Espacio de trabajo</div>
+  <nav class="nav-list" aria-label="Módulos">
+    <a class="nav-btn" href="/pacific-web-demo/compras/dim/"><svg class="icon" aria-hidden="true"><use href="#fin-grid"/></svg>Compras e importaciones</a>
+    <a class="nav-btn" href="/pacific-web-demo/ventas/"><svg class="icon" aria-hidden="true"><use href="#fin-sales"/></svg>Ventas</a>
+    
+    
+    <a class="nav-btn active" href="/pacific-web-demo/finanzas/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#fin-wallet"/></svg>Finanzas</a>
+    <button class="nav-btn" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#fin-shield"/></svg>Cumplimiento <span class="sub">Después</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="sandbox-tag"><span class="dot"></span>Demostración</div><p>Finanzas · Solo lectura</p></div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="mobile-menu" id="financeNavToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="financeSidebar"><svg class="icon" aria-hidden="true"><use href="#fin-menu"/></svg></button>
+    <div class="crumb"><span>Pacific</span><span aria-hidden="true">/</span><strong>Finanzas</strong></div>
+    <div class="top-right">
+      <span class="pill demo" id="financeSourcePill"><span class="dot"></span><span id="financeSourceText">Datos de demostración</span></span>
+      <button class="top-link" id="financeOriginToggle" type="button" aria-expanded="false" aria-controls="financeOrigin">Origen y alcance</button>
+    </div>
+  </header>
+  <main class="workspace sales-workspace" id="mainContent" tabindex="-1">
+    <div class="heading-row">
+      <div><p class="eyebrow">Información contable</p><h1>Finanzas</h1><p class="subtitle" id="financeCompany">Compañía 1 · Demostración</p></div>
+    </div>
+    <nav class="sales-report-nav" aria-label="Informes de Finanzas"><div class="sales-report-buttons" id="financeReportTabs"></div></nav>
+    <div class="sales-report-heading">
+      <h2 class="sales-report-title" id="viewTitle" tabindex="-1">ER - Ejecución Dirección (Mill)</h2>
+      <button class="btn view-catalog-trigger" id="showCatalog" type="button" disabled>
+        <span class="view-catalog-trigger-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cambiar vista
+      </button>
+    </div>
+    <form class="panel sales-inline-filters" id="financeFilters" aria-label="Filtros de la vista" hidden>
+      <div class="sales-inline-filter-grid finance-filter-grid">
+        <div class="sales-inline-filter finance-filter-field"><label for="financeYear">Año</label><select id="financeYear"></select></div>
+        <div class="sales-inline-filter finance-filter-field"><label for="financeMonth">Mes</label><select id="financeMonth"></select></div>
+        <div class="sales-inline-filter finance-filter-field" id="financeQuarterField">
+          <label for="financeQuarter">Trimestre</label><select id="financeQuarter"></select>
+        </div>
+        <div id="erCaptureFilters" class="er-capture" hidden>
+          <div class="sales-inline-filter finance-filter-field"><label for="erDateFrom">Fecha desde</label><input id="erDateFrom" readonly></div>
+          <div class="sales-inline-filter finance-filter-field"><label for="erDateTo">Hasta (inclusive)</label><input id="erDateTo" readonly></div>
+          <div class="sales-inline-filter finance-filter-field"><label for="erManagement">Segmentación de gerencia</label><input id="erManagement" readonly></div>
+          <div class="sales-inline-filter finance-filter-field"><label for="erPyg">Gasto PyG</label><input id="erPyg" readonly></div>
+          <div class="sales-inline-filter finance-filter-field">
+            <label for="erBusinessUnit" id="erUnitLabel">Unidad de negocio</label>
+            <input id="erBusinessUnit" readonly>
+            <details class="finance-unit-picker" id="erUnitPicker" aria-labelledby="erUnitLabel" hidden>
+              <summary id="erUnitCaption" aria-labelledby="erUnitLabel erUnitCaption">Todas</summary>
+              <div class="finance-unit-options">
+                <button class="btn ghost" type="button" id="erUnitReset">Todas las unidades</button>
+                <div id="erUnitOptions"></div>
+              </div>
+            </details>
+          </div>
+          <div class="sales-inline-filter finance-filter-field"><label for="erCostCenter">Centro de costo</label><input id="erCostCenter" readonly></div>
+          <div class="sales-inline-filter finance-filter-field"><label for="erOperationCenter">Centro de operación</label><input id="erOperationCenter" readonly></div>
+        </div>
+        <div id="dwhErFilters" class="er-capture" hidden>
+          <div class="sales-inline-filter finance-filter-field"><label for="dwhDateFrom">Fecha desde</label><input id="dwhDateFrom" type="date" required></div>
+          <div class="sales-inline-filter finance-filter-field"><label for="dwhDateTo">Hasta (inclusive)</label><input id="dwhDateTo" type="date" required></div>
+          <div id="dwhDimensionFilters" class="er-capture"></div>
+          <div id="balanceDimensionFilters" class="er-capture" hidden></div>
+          <div id="bankDimensionFilters" class="er-capture" hidden></div>
+          <div id="costDimensionFilters" class="er-capture" hidden></div>
+          <div id="comerDimensionFilters" class="er-capture" hidden></div>
+          <div id="salesDetailDimensions" class="er-capture" hidden></div>
+          <div id="ledgerDetailDimensions" class="er-capture" hidden></div>
+          <div id="positionDimensions" class="er-capture" hidden></div>
+          <div id="cxpCurrencyField" class="sales-inline-filter finance-filter-field" hidden>
+            <label for="cxpMoneda">Moneda</label>
+            <select id="cxpMoneda"><option value="COP">COP</option><option value="USD">USD</option></select>
+          </div>
+          <div id="cxpDimensions" class="er-capture" hidden></div>
+          <div id="exchangeFilters" hidden></div>
+          <div id="expenseBudgetFilters" hidden></div>
+          <div id="payrollBudgetFilters" hidden></div>
+          <div id="centerBudgetFilters" hidden></div>
+          <div id="directionFilters" hidden></div>
+          <div id="balanceDirectionFilters" class="er-capture" hidden></div>
+          <div id="balanceDirectionColumns" class="sales-inline-filter finance-filter-field" hidden>
+            <label for="bl_columnas">Columnas del balance</label>
+            <select id="bl_columnas" disabled>
+              <option value="mes">Mes</option>
+              <option value="trimestre">Trimestre</option>
+              <option value="anio">Año</option>
+            </select>
+          </div>
+          <div id="directionColumns" class="sales-inline-filter finance-filter-field" hidden>
+            <label for="di_columnas">Columnas del ER y ajustes</label>
+            <select id="di_columnas" disabled>
+              <option value="mes">Mes</option>
+              <option value="trimestre">Trimestre</option>
+              <option value="anio">Año</option>
+            </select>
+          </div>
+          <div id="executionExpenseFilters" class="execution-expense-filters" hidden></div>
+          <div id="executionExpenseLimit" class="sales-inline-filter finance-filter-field" hidden>
+            <label for="gx_hasta">Fecha hasta (inclusive)</label>
+            <input id="gx_hasta" type="date" disabled>
+          </div>
+          <div id="cxpBankFilters" class="er-capture" hidden>
+            <div class="sales-inline-filter finance-filter-field"><label for="cxpb_fecha_desde">Fecha desde</label><input id="cxpb_fecha_desde" type="date" required disabled></div>
+            <div class="sales-inline-filter finance-filter-field"><label for="cxpb_fecha_hasta">Fecha hasta</label><input id="cxpb_fecha_hasta" type="date" required disabled></div>
+            <div class="sales-inline-filter finance-filter-field"><label for="cxpb_vcto_desde">Vencimiento desde</label><input id="cxpb_vcto_desde" type="date" required disabled></div>
+            <div class="sales-inline-filter finance-filter-field"><label for="cxpb_vcto_hasta">Vencimiento hasta</label><input id="cxpb_vcto_hasta" type="date" required disabled></div>
+            <div id="cxpBankDimensions" class="er-capture"></div>
+          </div>
+        </div>
+        <div id="utilityCaptureFilters" class="er-capture" hidden></div>
+        <div id="balanceFixedFilters" class="er-capture" hidden></div>
+        <div id="bankFilters" class="er-capture" hidden>
+          <div class="sales-inline-filter finance-filter-field">
+            <label for="bankCurrency">Moneda</label><select id="bankCurrency"></select>
+          </div>
+          <div class="sales-inline-filter finance-filter-field">
+            <label id="bankThirdLabel">Tercero</label>
+            <details class="finance-unit-picker" id="bankThirdPicker" aria-labelledby="bankThirdLabel">
+              <summary id="bankThirdCaption" aria-labelledby="bankThirdLabel bankThirdCaption">Todos</summary>
+              <div class="finance-unit-options">
+                <button class="btn ghost" type="button" id="bankThirdReset">Todos los terceros</button>
+                <div id="bankThirdOptions"></div>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div id="bankFixedFilters" class="er-capture" hidden></div>
+        <div id="auxExpenseField" class="sales-inline-filter finance-filter-field" hidden>
+          <label id="auxExpenseLabel">Tipo de gasto</label>
+          <details class="finance-unit-picker" id="auxExpensePicker" aria-labelledby="auxExpenseLabel">
+            <summary id="auxExpenseCaption" aria-labelledby="auxExpenseLabel auxExpenseCaption">Todos</summary>
+            <div class="finance-unit-options">
+              <button class="btn ghost" id="auxExpenseReset" type="button">Todos los tipos de gasto</button>
+              <div id="auxExpenseOptions"></div>
+            </div>
+          </details>
+        </div>
+        <div id="costFixedFilters" class="er-capture" hidden></div>
+      </div>
+      <p id="erCaptureNote" class="er-capture-note muted small" hidden>Las fechas y dimensiones muestran los filtros de la captura de Power BI.</p>
+      <div class="sales-inline-filter-actions">
+        <button type="submit" class="btn primary">Aplicar filtros</button>
+        <button type="button" class="btn ghost" id="clearFinanceFilters">Limpiar filtros</button>
+      </div>
+    </form>
+    <p class="finance-cut-status muted" id="financeCutStatus" hidden></p>
+    <section class="panel finance-origin" id="financeOrigin" aria-labelledby="financeOriginTitle" hidden>
+      <h3 id="financeOriginTitle">Origen y alcance</h3>
+      <p id="financeSourceNote"></p>
+      <dl class="finance-filter-context" id="filterContext"></dl>
+      <ul id="nativeRules"></ul>
+      <a class="btn ghost" id="powerBiLink" target="_blank" rel="noopener noreferrer" hidden>Ver vista en Power BI</a>
+    </section>
+    <p class="error-box" role="alert" id="financeError" hidden></p>
+    <section class="panel finance-empty" id="pendingView" hidden>
+      <h3>Cifras aún no disponibles en la copia local</h3><p class="muted" id="pendingHelp"></p>
+      <a class="btn ghost" id="pendingPowerBi" hidden target="_blank" rel="noopener noreferrer">Ver informe en Power BI</a>
+    </section>
+    <div id="retainedView" hidden>
+      <div id="periodContent" aria-busy="true" hidden>
+        <section class="panel finance-result" aria-labelledby="matrixTitle">
+          <header class="panel-head finance-panel-head">
+            <div><h3 id="matrixTitle">ER</h3><p id="matrixMonth" class="muted"></p><p id="matrixRange" class="small muted"></p></div>
+            <div class="finance-matrix-actions">
+              <button class="btn ghost" type="button" id="erAccountToggle" aria-controls="matrixBody" aria-pressed="false" hidden>Ver cuentas</button>
+              <button class="btn ghost" type="button" id="erDayToggle" aria-controls="matrixBody" aria-pressed="false" hidden>Ver días</button>
+            </div>
+          </header>
+          <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Matriz ER, desplazable">
+            <table class="finance-matrix" aria-labelledby="matrixTitle"><thead id="matrixHeader"></thead><tbody id="matrixBody"></tbody></table>
+          </div>
+        </section>
+        <div class="finance-er-lower" id="erSupportingVisuals">
+          <section class="panel finance-result" aria-labelledby="indicatorsTitle">
+            <header class="panel-head finance-panel-head"><div><h3 id="indicatorsTitle">Márgenes y EBITDA</h3><p id="indicatorsMonth" class="muted"></p></div></header>
+            <div class="table-wrap finance-scroll" tabindex="0" role="region" aria-label="Márgenes y EBITDA por mes, desplazable">
+              <table class="finance-indicators" aria-labelledby="indicatorsTitle"><thead id="indicatorsHeader"></thead><tbody id="indicatorsBody"></tbody></table>
+            </div>
+          </section>
+          <section class="panel finance-result" aria-labelledby="profitTitle">
+            <header class="panel-head finance-panel-head">
+              <div><h3 id="profitTitle">Utilidad neta y acumulada</h3><p id="profitContext" class="muted"></p></div>
+            </header>
+            <div id="profitChart"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="utilityContent" aria-busy="false" hidden>
+      <section class="panel finance-result" aria-labelledby="utilityMatrixTitle">
+        <header class="panel-head finance-panel-head">
+          <div><h3 id="utilityMatrixTitle">Estado de resultados por utilidad</h3><p id="utilityMatrixContext" class="muted"></p></div>
+          <button class="btn ghost" id="utilityMonthToggle" type="button" aria-controls="utilityMatrixBody" aria-pressed="false" hidden>Ver meses</button>
+        </header>
+        <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Matriz por PyG, desplazable">
+          <table class="finance-utility-matrix" aria-labelledby="utilityMatrixTitle"><thead id="utilityMatrixHead"></thead><tbody id="utilityMatrixBody"></tbody></table>
+        </div>
+      </section>
+      <section class="panel finance-result" aria-labelledby="utilityChartTitle">
+        <header class="panel-head finance-panel-head">
+          <div><h3 id="utilityChartTitle">Utilidades</h3><p id="utilityChartPeriod" class="muted"></p></div>
+        </header>
+        <div id="utilityChart"></div>
+        <details class="finance-chart-data" id="utilityData">
+          <summary>Ver datos de la gráfica</summary>
+          <div class="table-wrap finance-scroll" tabindex="0" role="region" aria-label="Datos mensuales de Utilidades, desplazables">
+            <table class="finance-utility-matrix"><thead id="utilityDataHead"></thead><tbody id="utilityDataBody"></tbody></table>
+          </div>
+        </details>
+      </section>
+    </div>
+    <div id="balanceContent" aria-busy="false" hidden>
+      <div class="finance-balance-summary">
+        <section class="panel finance-result" aria-labelledby="balanceMonthTitle">
+          <header class="panel-head finance-panel-head">
+            <div><h3 id="balanceMonthTitle">Balance de comprobación mensual</h3><p class="muted" id="balanceMonthContext"></p></div>
+          </header>
+          <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Balance mensual, desplazable">
+            <table class="finance-balance-table" aria-labelledby="balanceMonthTitle"><thead id="balanceMonthHead"></thead><tbody id="balanceMonthBody"></tbody></table>
+          </div>
+        </section>
+        <section class="panel finance-result" aria-labelledby="balanceAccountTitle">
+          <header class="panel-head finance-panel-head">
+            <div><h3 id="balanceAccountTitle">Balance de comprobación por cuenta</h3><p class="muted" id="balanceAccountContext"></p></div>
+          </header>
+          <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Balance por cuenta, desplazable">
+            <table class="finance-balance-table" aria-labelledby="balanceAccountTitle"><thead id="balanceAccountHead"></thead><tbody id="balanceAccountBody"></tbody></table>
+          </div>
+        </section>
+      </div>
+      <section class="panel finance-result" id="balanceThird" aria-labelledby="balanceThirdTitle" aria-busy="true">
+        <header class="panel-head finance-panel-head">
+          <div><h3 id="balanceThirdTitle">Balance de comprobación por tercero</h3><p class="muted" id="balanceThirdContext"></p></div>
+          <form class="finance-third-search" id="balanceThirdForm">
+            <label for="balanceThirdSearch">Buscar tercero o cuenta</label>
+            <input type="search" id="balanceThirdSearch" maxlength="120">
+            <button class="btn ghost" type="submit">Buscar</button>
+          </form>
+        </header>
+        <p class="error-box" id="balanceThirdError" role="alert" hidden></p>
+        <div class="table-wrap finance-scroll finance-er-matrix-scroll" id="balanceThirdScroll" tabindex="0" role="region" aria-label="Balance por tercero, desplazable">
+          <table class="finance-balance-table finance-third-table" aria-labelledby="balanceThirdTitle"><thead id="balanceThirdHead"></thead><tbody id="balanceThirdBody"></tbody><tfoot id="balanceThirdTotal"></tfoot></table>
+        </div>
+        <nav class="finance-third-pages" aria-label="Páginas del balance por tercero">
+          <span id="balanceThirdCount" class="muted" role="status"></span>
+          <button class="btn ghost" id="balanceThirdPrevious" type="button" disabled>Anterior</button>
+          <button class="btn ghost" id="balanceThirdNext" type="button" disabled>Siguiente</button>
+        </nav>
+      </section>
+    </div>
+    <div id="bankContent" aria-busy="false" hidden>
+      <div class="finance-balance-summary">
+        <section class="panel finance-result" aria-labelledby="bankCurrencyTitle">
+          <header class="panel-head finance-panel-head">
+            <div><h3 id="bankCurrencyTitle">Saldo final por moneda</h3><p class="muted" id="bankCurrencyContext"></p></div>
+          </header>
+          <div id="bankCurrencyChart" class="finance-bank-chart"></div>
+        </section>
+        <section class="panel finance-result" aria-labelledby="bankShareTitle">
+          <header class="panel-head finance-panel-head">
+            <div><h3 id="bankShareTitle">Participación del saldo por tercero</h3><p class="muted" id="bankShareContext"></p></div>
+          </header>
+          <div id="bankShareChart" class="finance-bank-chart"></div>
+        </section>
+      </div>
+      <section class="panel finance-result" aria-labelledby="bankMatrixTitle">
+        <header class="panel-head finance-panel-head">
+          <div><h3 id="bankMatrixTitle">Bancos</h3><p class="muted" id="bankMatrixContext"></p></div>
+        </header>
+        <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Matriz Bancos, desplazable">
+          <table class="finance-balance-table finance-bank-table" aria-labelledby="bankMatrixTitle"><thead id="bankMatrixHead"></thead><tbody id="bankMatrixBody"></tbody><tfoot id="bankMatrixTotal"></tfoot></table>
+        </div>
+      </section>
+    </div>
+    <div id="costContent" aria-busy="false" hidden>
+      <section class="panel finance-result" aria-labelledby="costMatrixTitle">
+        <header class="panel-head finance-panel-head">
+          <div><h3 id="costMatrixTitle">Gastos Pacific</h3><p class="muted" id="costMatrixContext"></p></div>
+        </header>
+        <p class="muted finance-cost-message" id="costMatrixMessage" role="status" hidden></p>
+        <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Matriz Gastos Pacific, desplazable">
+          <table class="finance-cost-matrix" aria-labelledby="costMatrixTitle"><thead id="costMatrixHead"></thead><tbody id="costMatrixBody"></tbody><tfoot id="costMatrixTotal"></tfoot></table>
+        </div>
+      </section>
+      <div class="finance-er-lower">
+        <section class="panel finance-result" aria-labelledby="costLineTitle">
+          <header class="panel-head finance-panel-head">
+            <div><h3 id="costLineTitle">Variación mensual por descripción de cuenta</h3><p class="muted" id="costLineContext"></p></div>
+          </header>
+          <div class="sales-inline-filters finance-cost-series">
+            <div class="sales-inline-filter-grid">
+              <div class="sales-inline-filter finance-filter-field"><label for="costLineAccount">Descripción de cuenta</label><select id="costLineAccount"></select></div>
+              <div class="sales-inline-filter finance-filter-field"><label for="costLineCompare">Comparar con</label><select id="costLineCompare"></select></div>
+            </div>
+          </div>
+          <div id="costLineChart" class="finance-cost-chart"></div>
+          <details class="finance-chart-data">
+            <summary>Ver datos de la gráfica</summary>
+            <div class="table-wrap finance-scroll" tabindex="0" role="region" aria-label="Variación por mes, desplazable">
+              <table class="finance-utility-matrix"><thead id="costLineDataHead"></thead><tbody id="costLineDataBody"></tbody></table>
+            </div>
+          </details>
+        </section>
+        <section class="panel finance-result" aria-labelledby="costBarTitle">
+          <header class="panel-head finance-panel-head">
+            <div><h3 id="costBarTitle">Movimiento por concepto</h3><p class="muted" id="costBarContext"></p></div>
+            <button class="btn ghost" id="costBarClear" type="button" hidden>Quitar selección</button>
+          </header>
+          <div id="costBarChart" class="finance-cost-chart"></div>
+          <details class="finance-chart-data" id="costBarDetail">
+            <summary>Ver detalle del concepto</summary>
+            <p class="muted finance-cost-message" id="costBarMessage" role="status" hidden></p>
+            <div class="table-wrap finance-scroll" tabindex="0" role="region" aria-label="Detalle por concepto, desplazable">
+              <table class="finance-balance-table"><thead id="costBarDataHead"></thead><tbody id="costBarDataBody"></tbody></table>
+            </div>
+            <nav class="finance-third-pages" aria-label="Páginas del detalle por concepto">
+              <span class="muted" id="costBarCount" role="status"></span>
+              <button class="btn ghost" id="costBarPrevious" type="button" disabled>Anterior</button>
+              <button class="btn ghost" id="costBarNext" type="button" disabled>Siguiente</button>
+            </nav>
+          </details>
+        </section>
+      </div>
+    </div>
+    <div id="comerContent" aria-busy="false" hidden>
+      <dl class="finance-comer-dates" aria-label="Fechas del corte">
+        <div class="panel"><dt>Desde</dt><dd id="comerFrom"></dd></div>
+        <div class="panel"><dt>Hasta</dt><dd id="comerThrough"></dd></div>
+      </dl>
+      <div class="finance-balance-summary">
+        <section class="panel finance-result" aria-labelledby="comerSalesTitle">
+          <header class="panel-head finance-panel-head"><h3 id="comerSalesTitle">VENTAS</h3></header>
+          <p id="comerSalesMessage" class="muted finance-cost-message" role="status" hidden></p>
+          <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Matriz VENTAS, desplazable">
+            <table id="comerSalesTable" class="finance-balance-table finance-bank-table" aria-labelledby="comerSalesTitle">
+              <thead></thead><tbody></tbody><tfoot></tfoot>
+            </table>
+          </div>
+        </section>
+        <section class="panel finance-result" aria-labelledby="comerEntriesTitle">
+          <header class="panel-head finance-panel-head"><h3 id="comerEntriesTitle">ASIENTOS</h3></header>
+          <p id="comerEntriesMessage" class="muted finance-cost-message" role="status" hidden></p>
+          <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Matriz ASIENTOS, desplazable">
+            <table id="comerEntriesTable" class="finance-balance-table finance-bank-table" aria-labelledby="comerEntriesTitle">
+              <thead></thead><tbody></tbody><tfoot></tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="salesDetailContent" aria-busy="false" hidden>
+      <dl class="finance-comer-dates" aria-label="Fechas del detalle de ventas">
+        <div class="panel"><dt>Desde</dt><dd id="salesDetailFrom"></dd></div>
+        <div class="panel"><dt>Hasta</dt><dd id="salesDetailThrough"></dd></div>
+      </dl>
+      <section class="panel finance-result" aria-labelledby="salesDetailTitle">
+        <header class="panel-head finance-panel-head"><h3 id="salesDetailTitle">Detalle de ventas</h3></header>
+        <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Detalle de ventas, desplazable">
+          <table id="salesDetailTable" class="finance-balance-table" aria-labelledby="salesDetailTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+        <p id="salesDetailError" class="muted" role="status" hidden>No se pudo leer la página seleccionada.</p>
+        <nav class="finance-third-pages" aria-label="Páginas de detalle de ventas">
+          <span class="muted" id="salesDetailCount" role="status"></span>
+          <button class="btn ghost" id="salesDetailPrevious" type="button" disabled>Anterior</button>
+          <button class="btn ghost" id="salesDetailNext" type="button" disabled>Siguiente</button>
+        </nav>
+      </section>
+    </div>
+    <div id="ledgerDetailContent" aria-busy="false" hidden>
+      <section class="panel finance-result" aria-labelledby="ledgerDetailTitle">
+        <header class="panel-head finance-panel-head"><h3 id="ledgerDetailTitle">Detalle Asientos</h3></header>
+        <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Detalle Asientos, desplazable">
+          <table id="ledgerDetailTable" class="finance-balance-table" aria-labelledby="ledgerDetailTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+        <p id="ledgerDetailError" class="muted" role="status" hidden>No se pudo leer la página seleccionada.</p>
+        <nav class="finance-third-pages" aria-label="Páginas de detalle contable">
+          <span class="muted" id="ledgerDetailCount" role="status"></span>
+          <button class="btn ghost" id="ledgerDetailPrevious" type="button" disabled>Anterior</button>
+          <button class="btn ghost" id="ledgerDetailNext" type="button" disabled>Siguiente</button>
+        </nav>
+      </section>
+    </div>
+    <div id="expenseBudgetContent" aria-busy="false" hidden>
+      <p id="expenseBudgetCut" class="muted expense-budget-context"></p>
+      <p id="expenseBudgetDifference" class="muted expense-budget-context" hidden></p>
+      <button type="button" id="expenseBudgetCrossReset" class="button button-secondary" hidden>Quitar cruce de matrices</button>
+      <section class="panel finance-result expense-budget-panel" aria-labelledby="expenseBudgetTypeTitle">
+        <header class="panel-head finance-panel-head">
+          <h3 id="expenseBudgetTypeTitle">Presupuesto y ejecución por tipo y centro de costo</h3>
+          <div class="expense-budget-controls">
+            <div class="sales-inline-filter">
+              <label for="eg_columnas_tipo">Columnas por</label>
+              <select id="eg_columnas_tipo"><option value="anio">Año</option><option value="trimestre">Trimestre</option><option value="mes" selected>Mes</option><option value="unidad">Unidad de negocio</option></select>
+            </div>
+            <div class="sales-inline-filter" id="expenseBudgetUnitPeriod" hidden><label for="eg_mes_unidad">Mes de la unidad</label><select id="eg_mes_unidad"></select></div>
+          </div>
+        </header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Presupuesto y ejecución por tipo y centro de costo, desplazable">
+          <table class="expense-budget-table" id="expenseBudgetTypeTable" aria-labelledby="expenseBudgetTypeTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="panel finance-result expense-budget-panel" aria-labelledby="expenseBudgetClassTitle">
+        <header class="panel-head finance-panel-head">
+          <h3 id="expenseBudgetClassTitle">Presupuesto y ejecución por clase y cuenta</h3>
+          <div class="expense-budget-controls">
+            <div class="sales-inline-filter">
+              <label for="eg_columnas_clase">Columnas por</label>
+              <select id="eg_columnas_clase"><option value="anio" selected>Año</option><option value="trimestre">Trimestre</option><option value="mes">Mes</option></select>
+            </div>
+            
+          </div>
+        </header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Presupuesto y ejecución por clase y cuenta, desplazable">
+          <table class="expense-budget-table" id="expenseBudgetClassTable" aria-labelledby="expenseBudgetClassTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <p id="expenseBudgetDrillStatus" class="muted" role="status"></p>
+    </div>
+    <div id="executionExpenseContent" hidden>
+      <p id="executionExpenseCut" class="muted expense-budget-context"></p>
+      <p id="executionExpenseComparison" class="muted expense-budget-context"></p>
+      <section class="panel finance-result execution-expense-panel" aria-labelledby="executionExpenseTitle">
+        <header class="panel-head finance-panel-head">
+          <h3 id="executionExpenseTitle">Gastos Pacific</h3>
+        </header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Gastos Pacific, desplazable">
+          <table class="expense-budget-table" id="executionExpenseTable" aria-labelledby="executionExpenseTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <div class="execution-expense-charts">
+        <section class="panel finance-result execution-expense-panel" aria-labelledby="executionExpenseLineTitle">
+          <header class="panel-head finance-panel-head">
+            <h3 id="executionExpenseLineTitle">Variación mensual por cuenta</h3>
+            <div class="sales-inline-filter">
+              <label for="executionExpenseSeries">Cuenta de la línea</label>
+              <select id="executionExpenseSeries"></select>
+            </div>
+          </header>
+          <div class="execution-expense-chart" role="region" tabindex="0" aria-label="Variación mensual por cuenta, desplazable">
+            <canvas id="executionExpenseLine" role="img" aria-labelledby="executionExpenseLineTitle"></canvas>
+          </div>
+          <details class="execution-expense-line-data">
+            <summary>Datos de la línea</summary>
+            <div class="expense-budget-scroll">
+              <table class="expense-budget-table" id="executionExpenseLineData" aria-label="MoM por mes de la cuenta seleccionada"><thead></thead><tbody></tbody></table>
+            </div>
+          </details>
+        </section>
+        <section class="panel finance-result execution-expense-panel" aria-labelledby="executionExpenseBarsTitle">
+          <header class="panel-head finance-panel-head">
+            <h3 id="executionExpenseBarsTitle">Movimiento por categoría</h3>
+            <div class="execution-expense-bar-actions">
+              <button type="button" class="button button-secondary" id="executionExpenseBack" hidden>Volver</button>
+              <button type="button" class="button button-secondary" id="executionExpenseReset" hidden>Quitar selección</button>
+            </div>
+          </header>
+          <div class="execution-expense-bars" id="executionExpenseBars"></div>
+        </section>
+      </div>
+      <p id="executionExpenseStatus" class="muted" role="status"></p>
+    </div>
+    <div id="payrollBudgetContent" hidden>
+      <p id="payrollBudgetCut" class="muted expense-budget-context"></p>
+      <button id="payrollBudgetResetCross" class="finance-alt-button payroll-cross-reset" type="button" hidden>Quitar selección de la matriz</button>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="payrollMonthlyTitle">
+        <header class="panel-head finance-panel-head"><h3 id="payrollMonthlyTitle">Cantidades y presupuesto mensual</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Cantidades y presupuesto mensual, desplazable">
+          <table id="payrollMonthlyTable" class="expense-budget-table payroll-budget-table" aria-labelledby="payrollMonthlyTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="payrollAccountTitle">
+        <header class="panel-head finance-panel-head"><h3 id="payrollAccountTitle">Presupuesto por cuenta</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Presupuesto por cuenta, desplazable">
+          <table id="payrollAccountTable" class="expense-budget-table payroll-budget-table" aria-labelledby="payrollAccountTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div id="centerBudgetContent" hidden>
+      <p id="centerBudgetCut" class="muted expense-budget-context"></p>
+      <button id="centerBudgetResetCross" class="finance-alt-button payroll-cross-reset" type="button" hidden>Quitar selección de la matriz</button>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="centerBudgetTypeTitle">
+        <header class="panel-head finance-panel-head">
+          <h3 id="centerBudgetTypeTitle">Por tipo y cargo o concepto</h3>
+          <div id="unitBudgetColumns" class="finance-matrix-actions" aria-label="Bloques de unidades de negocio" hidden>
+          <button id="unitBudgetPrevious" class="finance-alt-button" type="button">Anteriores</button>
+          <span id="unitBudgetRange" class="muted" aria-live="polite"></span>
+          <button id="unitBudgetNext" class="finance-alt-button" type="button">Siguientes</button>
+          </div>
+        </header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Presupuesto por tipo y cargo o concepto, desplazable">
+          <table id="centerBudgetTypeTable" class="expense-budget-table payroll-budget-table" aria-labelledby="centerBudgetTypeTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="centerBudgetClassTitle">
+        <header class="panel-head finance-panel-head"><h3 id="centerBudgetClassTitle">Por clase y cuenta</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Presupuesto por clase y cuenta, desplazable">
+          <table id="centerBudgetClassTable" class="expense-budget-table payroll-budget-table" aria-labelledby="centerBudgetClassTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div id="balanceDirectionContent" hidden>
+      <p id="balanceDirectionCut" class="muted expense-budget-context"></p>
+      <button id="clearBalanceDirectionCross" type="button" class="finance-dropdown-all" hidden>Quitar selección cruzada</button>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="balanceDirectionTitle">
+        <header class="panel-head finance-panel-head"><h3 id="balanceDirectionTitle">Balance (millones COP)</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Balance de Dirección, desplazable">
+          <table id="balanceDirectionTable" class="expense-budget-table payroll-budget-table" aria-labelledby="balanceDirectionTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="balanceDirectionKpiTitle">
+        <header class="panel-head finance-panel-head"><h3 id="balanceDirectionKpiTitle">Indicadores</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Indicadores de Dirección, desplazable">
+          <table id="balanceDirectionKpiTable" class="expense-budget-table payroll-budget-table" aria-labelledby="balanceDirectionKpiTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div id="directionContent" hidden>
+      <p id="directionCut" class="muted expense-budget-context"></p>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="directionErTitle">
+        <header class="panel-head finance-panel-head"><h3 id="directionErTitle">Estado de resultados (millones COP)</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Estado de resultados de Dirección, desplazable">
+          <table id="directionErTable" class="expense-budget-table payroll-budget-table" aria-labelledby="directionErTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="directionAdjustmentsTitle">
+        <header class="panel-head finance-panel-head"><h3 id="directionAdjustmentsTitle">Ajustes (COP)</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Ajustes de Dirección, desplazable">
+          <table id="directionAdjustmentsTable" class="expense-budget-table payroll-budget-table" aria-labelledby="directionAdjustmentsTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="panel finance-result payroll-budget-panel" aria-labelledby="directionKpiTitle">
+        <header class="panel-head finance-panel-head"><h3 id="directionKpiTitle">Indicadores</h3></header>
+        <div class="expense-budget-scroll" role="region" tabindex="0" aria-label="Indicadores de Dirección, desplazable">
+          <table id="directionKpiTable" class="expense-budget-table payroll-budget-table" aria-labelledby="directionKpiTitle">
+            <thead></thead><tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div id="exchangeContent" aria-busy="false" hidden>
+      <p id="exchangeCut" class="muted"></p>
+      <div class="exchange-grid">
+        <section class="panel finance-result" aria-labelledby="exchangeClassificationTitle">
+          <header class="panel-head finance-panel-head">
+            <h3 id="exchangeClassificationTitle">Por clasificación</h3>
+          </header>
+          <div class="exchange-table-wrap" role="region" tabindex="0" aria-label="Diferencia en cambio por clasificación">
+            <table id="exchangeClassification" class="exchange-table" aria-labelledby="exchangeClassificationTitle">
+              <thead></thead><tbody></tbody><tfoot></tfoot>
+            </table>
+          </div>
+        </section>
+        <section class="panel finance-result" aria-labelledby="exchangePeriodsTitle">
+          <header class="panel-head finance-panel-head">
+            <h3 id="exchangePeriodsTitle">Por año</h3>
+            <div class="sales-inline-filter">
+              <label for="exchangeColumnLevel">Columnas por</label>
+              <select id="exchangeColumnLevel">
+                <option value="anio">Año</option>
+                <option value="mes" selected>Mes</option>
+                <option value="dia">Día</option>
+              </select>
+            </div>
+          </header>
+          <div class="exchange-table-wrap" role="region" tabindex="0" aria-label="Diferencia en cambio por año">
+            <table id="exchangePeriods" class="exchange-table" aria-labelledby="exchangePeriodsTitle">
+              <thead></thead><tbody></tbody><tfoot></tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+      <p id="exchangeDrillStatus" class="muted" role="status"></p>
+      <div class="exchange-grid">
+        <section class="panel finance-result" aria-labelledby="exchangeMonthlyTitle">
+          <header class="panel-head finance-panel-head"><h3 id="exchangeMonthlyTitle">Mes a mes</h3></header>
+          <div id="exchangeMonthly"></div>
+        </section>
+        <section class="panel finance-result" aria-labelledby="exchangeYtdTitle">
+          <header class="panel-head finance-panel-head"><h3 id="exchangeYtdTitle">Acumulado</h3></header>
+          <div id="exchangeYtd"></div>
+        </section>
+      </div>
+    </div>
+    <div id="cxpBankContent" aria-busy="false" hidden>
+      <section class="panel finance-result cxpb-result" aria-labelledby="cxpBankLoanTitle">
+        <div class="finance-result-heading">
+          <div>
+            <h3 id="cxpBankLoanTitle">Obligaciones bancarias</h3>
+            <p id="cxpBankLoanCut" class="muted"></p>
+            <p id="cxpBankComparison" class="muted"></p>
+          </div>
+        </div>
+        <p id="cxpBankLoanEmpty" class="muted" role="status" hidden>Sin obligaciones para esta selección.</p>
+        <div class="table-scroll" tabindex="0" aria-label="Detalle de obligaciones bancarias">
+          <table class="cxpb-table" aria-labelledby="cxpBankLoanTitle">
+            <thead id="cxpBankLoanHead"></thead><tbody id="cxpBankLoanBody"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel finance-result cxpb-result" aria-labelledby="cxpBankBookTitle">
+        <div class="finance-result-heading">
+          <div>
+            <h3 id="cxpBankBookTitle">BANCOS</h3>
+            <p id="cxpBankBookCut" class="muted"></p>
+          </div>
+        </div>
+        <p id="cxpBankBookEmpty" class="muted" role="status" hidden>Sin movimientos para esta selección.</p>
+        <div class="table-scroll" tabindex="0" aria-label="Matriz contable BANCOS">
+          <table class="cxpb-table" aria-labelledby="cxpBankBookTitle">
+            <thead id="cxpBankBookHead"></thead><tbody id="cxpBankBookBody"></tbody>
+          </table>
+        </div>
+        <p id="cxpBankBookStatus" class="muted" role="status"></p>
+      </section>
+    </div>
+    <div id="cxpContent" aria-busy="false" hidden>
+      <section class="panel finance-result" aria-labelledby="cxpTitle">
+        <div class="finance-result-heading">
+          <div>
+            <h3 id="cxpTitle">Estado de cuentas por pagar</h3>
+            <p id="cxpCut" class="muted"></p>
+            <p id="cxpComparison" class="muted"></p>
+          </div>
+        </div>
+        <p id="cxpEmpty" class="muted finance-cost-message" role="status" hidden></p>
+        <div class="table-scroll" tabindex="0" aria-label="Matriz de cuentas por pagar">
+          <table class="finance-balance-table finance-bank-table" aria-labelledby="cxpTitle">
+            <thead id="cxpHead"></thead><tbody id="cxpBody"></tbody><tfoot id="cxpTotal"></tfoot>
+          </table>
+        </div>
+        <p id="cxpDetailStatus" class="muted finance-cost-message" role="status"></p>
+      </section>
+    </div>
+    <div id="positionContent" aria-busy="false" hidden>
+      <section class="panel finance-result" aria-labelledby="positionTitle">
+        <header class="panel-head finance-panel-head">
+          <div><h3 id="positionTitle">Estado de situación financiera</h3><p id="positionCut" class="muted"></p></div>
+          <div class="sales-inline-filter finance-filter-field">
+            <label for="positionColumnLevel">Columnas por</label>
+            <select id="positionColumnLevel"><option value="anio">Año</option><option value="trimestre">Trimestre</option><option value="mes">Mes</option></select>
+          </div>
+        </header>
+        <p id="positionEmpty" class="muted finance-cost-message" role="status" hidden>Sin saldos para esta selección.</p>
+        <div class="table-wrap finance-scroll finance-er-matrix-scroll" tabindex="0" role="region" aria-label="Estado de situación financiera, desplazable">
+          <table class="finance-balance-table finance-bank-table" aria-labelledby="positionTitle">
+            <thead id="positionHead"></thead><tbody id="positionBody"></tbody><tfoot id="positionTotal"></tfoot>
+          </table>
+        </div>
+        <p id="positionDetailStatus" class="muted finance-cost-message" role="status"></p>
+      </section>
+    </div>
+    <p id="financeAnnounce" class="finance-sr" role="status" aria-live="polite"></p>
+    <footer class="footer"><span>PACIFIC · Finanzas · Demostración</span></footer>
+  </main>
+</div>
+<noscript><p class="noscript-note">Activa JavaScript para seleccionar una vista y consultar el corte local.</p></noscript>
+</body>
+</html>

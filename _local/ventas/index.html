@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Ventas · Pacific</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/pacific-web-demo/static/styles.css">
+  <link rel="stylesheet" href="/pacific-web-demo/static/sales.css">
+  <script defer src="/pacific-web-demo/static/sales.js"></script>
+</head>
+<body class="sales-page">
+<a class="skip" href="#salesMain">Ir al contenido</a>
+<button class="backdrop-close" id="salesBackdrop" aria-label="Cerrar menú" tabindex="-1"></button>
+<aside class="sidebar" id="salesSidebar">
+  <div class="brand">
+    <img src="/pacific-web-demo/static/assets/pacific-logo.png" alt="Pacific Mercado de Mar" width="83" height="83">
+    <div class="brand-label">Inteligencia<br>de negocio</div>
+  </div>
+  <div class="nav-label eyebrow">Espacio de trabajo</div>
+  <nav class="nav-list" aria-label="Módulos">
+    <a class="nav-btn" href="/pacific-web-demo/">Compras e importaciones</a>
+    <a class="nav-btn active" href="/pacific-web-demo/ventas/" aria-current="page">Ventas</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sandbox-tag"><span class="dot" aria-hidden="true"></span><span id="salesEnvironment">Comprobando entorno</span></div>
+    <p id="salesSidebarSource">Comprobando origen</p>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <div class="crumb">
+      <button class="mobile-menu" id="salesMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="salesSidebar"><span aria-hidden="true">☰</span></button>
+      <span>Pacific</span><span aria-hidden="true">/</span><strong>Ventas</strong>
+    </div>
+    <span class="pill demo" id="salesBadge">POR COMPROBAR</span>
+  </header>
+  <main class="workspace sales-workspace" id="salesMain" tabindex="-1">
+    <div class="heading-row">
+      <div>
+        <p class="eyebrow">Análisis comercial</p>
+        <h1>Ventas</h1>
+        <p class="subtitle" id="salesScope">Comprobando compañía y periodo…</p>
+      </div>
+      <a class="btn ghost sales-scope-link" href="#salesProvenance">Origen y alcance</a>
+    </div>
+    <p class="demo-note sales-note" id="salesNotice">Comprobando la procedencia de los datos…</p>
+    <label class="sales-control sales-period" id="salesPeriodControl" for="salesPeriod" hidden>
+      Período
+      <select id="salesPeriod"></select>
+    </label>
+    <section class="panel sales-profile" id="salesProfile" aria-labelledby="salesProfileTitle" hidden>
+      <div class="sales-profile-head">
+        <div>
+          <h2 id="salesProfileTitle"></h2>
+          <p id="salesProfileScope" class="small muted"></p>
+        </div>
+        <p id="salesProfileCount" class="sales-profile-count"></p>
+      </div>
+      <p id="salesProfileSelection" class="sales-profile-selection"></p>
+      <details id="salesProfileFilters">
+        <summary>Bodegas y exclusiones del perfil</summary>
+        <div id="salesProfileFilterInfo"></div>
+      </details>
+    </section>
+    <form class="panel sales-filters" id="salesFilters" hidden>
+      <h2>Filtros de ventas</h2>
+      <div class="sales-filter-grid">
+        <label for="salesFrom">Fecha documental desde<input id="salesFrom" type="date" required></label>
+        <label for="salesUntil">Hasta (inclusive)<input id="salesUntil" type="date" required></label>
+        <div class="sales-filter-fields" id="salesPrimaryFilters"></div>
+        <label for="salesParameter">Ejecutado<select id="salesParameter">
+          <option value="">Sin selección</option>
+          <option value="Ventas">Ventas</option>
+          <option value="Cantidad">Cantidad</option>
+        </select></label>
+      </div>
+      <details class="sales-extra" id="salesExtra">
+        <summary>Más filtros</summary>
+        <div class="sales-filter-grid" id="salesExtraFilters"></div>
+      </details>
+      <div class="sales-filter-actions">
+        <button class="btn primary" type="submit">Aplicar filtros</button>
+        <button class="btn ghost" id="salesReset" type="button">Restablecer</button>
+        <span>Los indicadores y la evolución usan toda la selección.</span>
+      </div>
+    </form>
+    <div class="error-box" id="salesError" role="alert" hidden>
+      <p id="salesErrorText"></p>
+      <button class="btn ghost" id="salesRetry" type="button">Volver a intentar</button>
+    </div>
+    <p class="sales-status" id="salesStatus" role="status" aria-live="polite">Cargando datos de demostración…</p>
+    <div id="salesResults" aria-busy="true" hidden>
+      <section class="sales-summary" aria-labelledby="salesSummaryTitle">
+        <h2 id="salesSummaryTitle">Indicadores</h2>
+        <div id="salesMetrics"></div>
+      </section>
+      <section class="panel sales-panel" aria-labelledby="salesTrendTitle">
+        <div class="panel-head sales-panel-head">
+          <div>
+            <h2 id="salesTrendTitle">Evolución diaria</h2>
+            <p class="small muted">Por fecha del documento y contexto de la medida.</p>
+          </div>
+          <label for="salesTrendMetric" class="sales-control">Medida y contexto<select id="salesTrendMetric"></select></label>
+        </div>
+        <div id="salesChart"></div>
+      </section>
+      <section class="panel sales-panel" aria-labelledby="salesDetailTitle" id="salesDetails">
+        <div class="panel-head sales-panel-head">
+          <div>
+            <h2 id="salesDetailTitle">Detalle de movimientos</h2>
+            <p class="small muted">Cada fila es una ocurrencia de la proyección del reporte.</p>
+          </div>
+          <label for="salesPageSize" class="sales-control">Filas por página<select id="salesPageSize">
+            <option>25</option><option>50</option><option>100</option>
+          </select></label>
+        </div>
+        <div class="table-wrap focus-scroll sales-table-wrap" tabindex="0" role="region" aria-label="Tabla de movimientos, desplazable">
+          <table class="sales-table">
+            <thead><tr>
+              <th scope="col">Fecha documental</th><th scope="col">Documento</th><th scope="col">Movimiento</th><th scope="col">Estado</th><th scope="col">Artículo</th><th scope="col">Contexto monetario</th><th scope="col">Unidad</th><th scope="col">Ventas − NC</th><th scope="col">Costo − NC</th><th scope="col">Cantidad − NC</th>
+            </tr></thead>
+            <tbody id="salesRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination sales-pagination">
+          <p id="salesPageStatus" role="status" aria-live="polite"></p>
+          <nav aria-label="Páginas de movimientos">
+            <button class="btn ghost" id="salesPrevious" type="button" disabled>Anterior</button>
+            <button class="btn ghost" id="salesNext" type="button" disabled>Siguiente</button>
+          </nav>
+        </div>
+      </section>
+    </div>
+    <details class="panel sales-panel sales-provenance" id="salesProvenance" hidden>
+      <summary>Origen, alcance y pendientes</summary>
+      <dl id="salesProvenanceFields"></dl>
+      <p class="small muted" id="salesProvenanceLimits">El contraste numérico con Power BI, el corte común, las reglas de acceso por filas y el selector del informe siguen pendientes. LY, LM, %TG y la exportación están deshabilitados.</p>
+    </details>
+  </main>
+</div>
+<script type="application/json" id="sales-bootstrap">{"range_start":"2026-01-01","range_end_exclusive":"2026-02-01","version_id":"demo-ventas-2026-01","cohort_id":"demo-2026-01","source_mode":"demo_fixture","profile":"demo_matrix","periods":[{"range_start":"2025-01-01","range_end_exclusive":"2025-02-01","version_id":"demo-ventas-2025-01","cohort_id":"demo-2025-01","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-02-01","range_end_exclusive":"2025-03-01","version_id":"demo-ventas-2025-02","cohort_id":"demo-2025-02","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-03-01","range_end_exclusive":"2025-04-01","version_id":"demo-ventas-2025-03","cohort_id":"demo-2025-03","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-04-01","range_end_exclusive":"2025-05-01","version_id":"demo-ventas-2025-04","cohort_id":"demo-2025-04","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-05-01","range_end_exclusive":"2025-06-01","version_id":"demo-ventas-2025-05","cohort_id":"demo-2025-05","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-06-01","range_end_exclusive":"2025-07-01","version_id":"demo-ventas-2025-06","cohort_id":"demo-2025-06","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-07-01","range_end_exclusive":"2025-08-01","version_id":"demo-ventas-2025-07","cohort_id":"demo-2025-07","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-08-01","range_end_exclusive":"2025-09-01","version_id":"demo-ventas-2025-08","cohort_id":"demo-2025-08","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-09-01","range_end_exclusive":"2025-10-01","version_id":"demo-ventas-2025-09","cohort_id":"demo-2025-09","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-10-01","range_end_exclusive":"2025-11-01","version_id":"demo-ventas-2025-10","cohort_id":"demo-2025-10","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-11-01","range_end_exclusive":"2025-12-01","version_id":"demo-ventas-2025-11","cohort_id":"demo-2025-11","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2025-12-01","range_end_exclusive":"2026-01-01","version_id":"demo-ventas-2025-12","cohort_id":"demo-2025-12","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-01-01","range_end_exclusive":"2026-02-01","version_id":"demo-ventas-2026-01","cohort_id":"demo-2026-01","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-02-01","range_end_exclusive":"2026-03-01","version_id":"demo-ventas-2026-02","cohort_id":"demo-2026-02","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-03-01","range_end_exclusive":"2026-04-01","version_id":"demo-ventas-2026-03","cohort_id":"demo-2026-03","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-04-01","range_end_exclusive":"2026-05-01","version_id":"demo-ventas-2026-04","cohort_id":"demo-2026-04","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-05-01","range_end_exclusive":"2026-06-01","version_id":"demo-ventas-2026-05","cohort_id":"demo-2026-05","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-06-01","range_end_exclusive":"2026-07-01","version_id":"demo-ventas-2026-06","cohort_id":"demo-2026-06","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-07-01","range_end_exclusive":"2026-08-01","version_id":"demo-ventas-2026-07","cohort_id":"demo-2026-07","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-08-01","range_end_exclusive":"2026-09-01","version_id":"demo-ventas-2026-08","cohort_id":"demo-2026-08","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-09-01","range_end_exclusive":"2026-10-01","version_id":"demo-ventas-2026-09","cohort_id":"demo-2026-09","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-10-01","range_end_exclusive":"2026-11-01","version_id":"demo-ventas-2026-10","cohort_id":"demo-2026-10","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-11-01","range_end_exclusive":"2026-12-01","version_id":"demo-ventas-2026-11","cohort_id":"demo-2026-11","source_mode":"demo_fixture","profile":"demo_matrix"},{"range_start":"2026-12-01","range_end_exclusive":"2027-01-01","version_id":"demo-ventas-2026-12","cohort_id":"demo-2026-12","source_mode":"demo_fixture","profile":"demo_matrix"}],"monthly_catalog":true,"comparatives_instance_id":"pacific-demo-sales-v1","general_summary_months":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"general_history_months":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"]}</script>
+<noscript><p class="noscript-note">Activa JavaScript para consultar los datos locales de Ventas.</p></noscript>
+</body>
+</html>

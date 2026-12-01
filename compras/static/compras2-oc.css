@@ -1,0 +1,243 @@
+.dim-oc-panel .dim-table-wrap {
+  max-height: 17rem;
+}
+
+.dim-oc-panel .dim-oc-table {
+  min-width: 520px;
+}
+
+.dim-oc-panel .dim-oc-table tbody td:nth-child(3) {
+  min-width: auto;
+  white-space: nowrap;
+}
+
+.dim-oc-filter {
+  min-width: 0;
+}
+
+#dimFilters.dim-report-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+  gap: 12px;
+}
+
+#dimFilters.dim-report-filters .filter {
+  min-width: 0;
+}
+
+@media (min-width: 1520px) {
+  #dimFilters.dim-report-filters {
+    grid-template-columns: repeat(4, minmax(6.25rem, .65fr)) minmax(9rem, 1fr)
+      repeat(2, minmax(10.5rem, 1.2fr)) auto auto;
+  }
+}
+
+#dimFilters.dim-report-filters select:disabled {
+  background: var(--bg);
+  color: var(--muted);
+  opacity: 1;
+}
+
+.dim-report-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-report-summary[hidden] {
+  display: none;
+}
+
+.dim-report-summary > div {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.dim-report-summary dt {
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.dim-report-summary dd {
+  margin: 2px 0 0;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dim-workspace .dim-panel + .dim-panel {
+  margin-block-start: 16px;
+}
+
+.dim-workspace .dim-table :is(th, td):not(.numeric) {
+  text-align: start;
+}
+
+.dim-workspace .dim-oc-table :is(th, td):last-child,
+.dim-workspace .dim-provider-table :is(th, td):nth-child(4) {
+  min-width: 15rem;
+  white-space: normal;
+}
+
+.dim-workspace .dim-provider-table tbody td:nth-child(3) {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+#compras2Catalog .view-catalog-card:disabled {
+  grid-template-columns: minmax(0, 1fr);
+  box-shadow: none;
+}
+}
+
+#dimFilters.paridad-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+
+.paridad-filters input[readonly] {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.paridad-logistica {
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.paridad-logistica .dim-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.paridad-pendiente {
+  margin: 6px 0 16px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.dim-workspace .dim-table-wrap {
+  max-height: 300px;
+}
+
+.dim-workspace .dim-table :is(th,td) {
+  padding-block: 9px;
+}
+
+.dim-workspace .dim-table th {
+  white-space: nowrap;
+}
+
+.dim-calendar-filter {
+  position: relative;
+}
+
+.dim-calendar-filter > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dim-calendar-filter > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dim-calendar-filter > summary:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.dim-calendar-filter > summary::after {
+  content: "";
+  flex: 0 0 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.dim-calendar-options {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto;
+  z-index: 2;
+  max-height: 14rem;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+  box-shadow: 0 4px 12px #152b4a20;
+}
+
+#dimFilters .dim-calendar-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+#dimFilters .dim-calendar-options input {
+  width: 14px;
+  height: 14px;
+  min-height: unset;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+#dimFilters .dim-calendar-options label:has(input:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+
+.dim-workspace :is(.dim-table-wrap, .dim-pagination, .dim-pagination .btn, .paridad-pendiente)[hidden] {
+  display: none;
+}
+
+.dim-workspace .dim-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.dim-page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dim-page-buttons .btn:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.dim-panel-head .dim-detail-toggle {
+  margin-inline-start: auto;
+}

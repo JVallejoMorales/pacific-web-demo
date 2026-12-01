@@ -1,0 +1,73 @@
+#salesMain[data-ranking-view] > #salesResults,
+#salesMain[data-ranking-view] #salesScope { display: none !important; }
+#salesMain[data-ranking-view] .sales-general-scope { display: block; }
+.ranking-filters { margin-top: 0; }
+.ranking-filters .annual-years { margin-bottom: 11px; }
+.ranking-filter-label { display: grid; min-width: 0; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.ranking-filter-label select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid #cbd7e0;
+  border-radius: 5px;
+  background: var(--white);
+  font: 400 12px Roboto, sans-serif;
+  color: var(--navy);
+}
+.sales-ranking > .general-context { margin: 12px 0; }
+.ranking-matrix-grid, .ranking-chart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ranking-matrix-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr) minmax(0, 1.35fr); }
+.ranking-chart-grid { margin-top: 14px; }
+.ranking-matrix-grid > section, .ranking-chart-grid > section { min-width: 0; }
+.ranking-scroll { min-height: 4rem; max-height: 21rem; }
+.ranking-scroll .sales-table th[scope="row"] {
+  min-width: 7rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ranking-scroll .sales-table .numeric { min-width: 2.5rem; }
+.ranking-category { text-align: start; font-size: 12px; }
+.ranking-category[aria-pressed="true"] { font-weight: 700; }
+.ranking-more { margin-top: 8px; }
+.ranking-matrix-status:empty { display: none; }
+.ranking-matrix-status { color: #8b3d1a; font-size: 12px; }
+.ranking-chart-scroll { overflow-x: auto; padding-block: 4px; }
+.ranking-chart { position: relative; min-width: 100%; width: max-content; padding-inline-start: 42px; }
+.ranking-chart-axis { position: absolute; inset: 0 auto 18px 0; color: var(--muted); font-size: 10px; }
+.ranking-chart-axis span { position: absolute; bottom: var(--ranking-axis-point); transform: translateY(50%); white-space: nowrap; }
+.ranking-chart-groups { display: grid; grid-template-columns: repeat(var(--ranking-columns), minmax(31px, 1fr)); gap: 3px; }
+.ranking-chart-group { display: grid; gap: 3px; text-align: center; }
+.ranking-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(var(--ranking-year-columns), minmax(5px, 1fr));
+  gap: 2px;
+  position: relative;
+  height: 132px;
+  background: repeating-linear-gradient(to top, transparent 0 calc(50% - 1px), #e1e8ec calc(50% - 1px) 50%);
+}
+.ranking-chart-bars::before { position: absolute; inset: auto 0 var(--ranking-zero); height: 1px; background: #aebbc8; content: ''; }
+.ranking-chart-bar { position: relative; padding: 0; border: 0; background: transparent; border-radius: 2px; cursor: pointer; }
+.ranking-chart-bar:hover, .ranking-chart-bar[data-current] { background: #eaf1f5; }
+.ranking-chart-bar:focus-visible { outline-offset: -2px; }
+.ranking-chart-bar::after {
+  position: absolute;
+  inset: auto 0 var(--ranking-start);
+  min-height: 1px;
+  height: var(--ranking-length);
+  border-radius: 2px;
+  background: var(--ranking-ink);
+  content: '';
+}
+.ranking-chart-label { color: var(--muted); font-size: 10px; }
+.ranking-chart-detail { margin-block: 8px 9px; min-height: 2rem; }
+@media (max-width: 1180px) {
+  .ranking-matrix-grid, .ranking-chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ranking-matrix-grid > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 740px) {
+  .ranking-matrix-grid, .ranking-chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .ranking-filter-label select { min-height: 44px; }
+}

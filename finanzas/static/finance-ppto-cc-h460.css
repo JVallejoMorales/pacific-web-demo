@@ -1,0 +1,9 @@
+#centerBudgetFilters:not([hidden]) {
+  display: contents;
+}
+
+.center-budget-code {
+  display: inline-block;
+  min-width: 2rem;
+  font-variant-numeric: tabular-nums;
+}

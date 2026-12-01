@@ -1,0 +1,77 @@
+#salesMain[data-account-clients-view] > #salesResults,
+#salesMain[data-account-clients-view] #salesScope,
+body:has(#salesMain[data-account-clients-view]:not([hidden])) :is(#salesBadge, #salesSourceBadge, #salesSidebarSource) {
+  display: none !important;
+}
+#salesMain[data-account-clients-view] .sales-general-scope { display: block; }
+.account-client-filters { margin-top: 0; }
+.account-client-filters .sales-inline-filter-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+.account-client-states { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.account-client-states label { display: inline-flex; align-items: center; gap: 5px; color: var(--navy); font-size: 12px; }
+.account-client-states input { accent-color: var(--navy); }
+.account-client-field { display: grid; gap: 6px; min-width: 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+.account-client-field select, .account-client-options input[type=search] {
+  width: 100%; min-width: 0; min-height: 36px; padding: 6px 9px; border: 1px solid #cbd7e0;
+  border-radius: 5px; color: var(--navy); background: var(--white); font: 400 12px Roboto, sans-serif;
+}
+.sales-account-clients > .general-context { margin: 12px 0; }
+.account-client-content { display: grid; gap: 14px; }
+.account-client-content .general-kpis { margin: 0; }
+.account-client-panels { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 14px; }
+.account-client-panels > section { min-width: 0; }
+.account-client-panels .account-client-field { max-width: 240px; margin-bottom: 8px; }
+.account-client-table, .account-client-directory { max-height: 24rem; }
+.account-client-table thead th { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.account-client-table th[scope=row] { min-width: 10rem; }
+.account-client-table .numeric { min-width: 3rem; }
+.account-client-table .text-btn { text-align: start; white-space: normal; }
+.account-client-directory { overflow-y: auto; padding-inline-end: 5px; }
+.account-client-directory details { border-bottom: 1px dashed var(--line); }
+.account-client-directory summary { cursor: pointer; color: var(--navy); padding: 8px 4px; }
+.account-client-directory ul { list-style: none; padding: 0 0 6px 16px; margin: 0; }
+.account-client-directory li { padding: 3px 0; color: var(--muted); font-size: 12px; }
+.account-client-options { min-width: 0; border: 0; margin: 0; padding: 0; }
+.account-client-options .text-btn { margin-inline-end: 8px; }
+.account-client-checklist { display: grid; gap: 2px; max-height: 6rem; overflow: auto; margin: 5px 0; padding-inline-end: 4px; }
+.account-client-checklist label { display: flex; align-items: center; gap: 6px; color: var(--navy); font-size: 12px; }
+.account-client-checklist input { flex: none; accent-color: var(--navy); }
+.account-client-count { color: var(--muted); font-size: 12px; margin-inline-end: 8px; }
+[data-account-clients="presupuesto"] .account-client-filters .sales-inline-filter-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+}
+[data-account-clients="presupuesto"] .text-btn[aria-pressed=true] {
+  background: #edf3f6;
+  border-radius: 4px;
+}
+.account-client-selection { display: flex; align-items: center; gap: 10px; }
+.account-client-selection:empty, .account-client-status:empty { display: none; }
+.account-client-selection strong { font-size: 12px; }
+.account-client-status { color: var(--muted); font-size: 12px; margin: 8px 0; }
+.account-seller-plot-scroll { padding-top: 6px; overflow: auto; }
+.account-seller-plot { display: grid; grid-template-columns: repeat(var(--account-seller-columns), minmax(95px, 1fr)); gap: 4px; }
+.account-seller-column {
+  display: grid; align-content: start; gap: 4px;
+  border: 0; background: var(--white); color: var(--muted); padding: 0 2px 4px; cursor: pointer; font: inherit;
+}
+.account-seller-column:hover, .account-seller-column:focus-visible { background: #edf3f6; }
+.account-seller-lane {
+  position: relative; height: 160px; display: flex; justify-content: center; align-items: end;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #e5ecef calc(25% - 1px) 25%);
+}
+.account-seller-fill { width: 22px; min-height: 1px; height: var(--account-seller-height); border-radius: 4px 4px 0 0; background: var(--navy); }
+.account-seller-reference { display: flex; align-items: end; background: color-mix(in srgb, var(--navy) 24%, var(--white)); }
+.account-seller-highlight { width: 100%; border-radius: 4px 4px 0 0; background: var(--navy); }
+.account-seller-label { display: block; font-size: 11px; overflow-wrap: anywhere; }
+@media (max-width: 950px) {
+  .account-client-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 615px) {
+  .account-client-filters .sales-inline-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-account-clients="presupuesto"] .account-client-filters .sales-inline-filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .account-client-states { grid-column: 1 / -1; }
+}

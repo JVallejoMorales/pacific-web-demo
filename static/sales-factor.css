@@ -1,0 +1,20 @@
+#salesMain[data-factor-view] #salesScope,
+body:has(#salesMain[data-factor-view]:not([hidden])) :is(#salesBadge,#salesSourceBadge,#salesSidebarSource) { display: none !important; }
+#salesMain[data-factor-view] .sales-general-scope { display: block; }
+.factor-filters { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px; }
+.factor-filters .client-state-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }
+.factor-endpoints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.factor-bound { display: grid; gap: 5px; align-content: start; color: var(--muted); font-size: 12px; }
+.factor-bound input { width: 100%; min-height: 34px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--navy); background: var(--white); font: inherit; }
+.sales-factor > .general-context { margin-block: 12px; }
+.sales-factor-status:empty { display: none; }
+.sales-factor-status { color: var(--muted); font-size: 12px; }
+.sales-factor .client-state-table { max-height: 32rem; }
+.sales-factor .sales-table { min-width: 32rem; }
+.sales-factor table th[scope="row"] { width: 24%; position: static; }
+.sales-factor table :is(th,td):is(:nth-child(2),:nth-child(3)) { text-align: start; }
+.sales-factor table th[scope="col"]:nth-child(n+4) { min-width: 5rem; }
+.sales-factor .factor-expand { text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.sales-factor .factor-subtotal > * { background: #eef5f4; }
+.sales-factor .quantity-card > .btn { margin-top: 10px; }
+@media (max-width: 700px) { .factor-filters { grid-template-columns: minmax(0, 1fr); } }

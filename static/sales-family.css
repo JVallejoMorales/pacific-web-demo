@@ -1,0 +1,42 @@
+#salesMain[data-family-view] > #salesResults { display: none !important; }
+#salesMain[data-family-view] #salesScope { display: none; }
+#salesMain[data-family-view] .sales-general-scope { display: block; }
+
+.sales-family-view .quantity-matrix-table thead th { text-align: right; }
+.sales-family-view .quantity-matrix-table thead th:first-child { text-align: left; }
+
+.family-product-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.family-product-list li + li { border-top: 1px dashed var(--line); }
+.family-product-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(3rem, 1fr) minmax(7rem, max-content);
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 18px);
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--navy);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.family-product-bar.is-current { background: #edf3f6; }
+.family-product-track { position: relative; min-width: 0; height: 9px; background: #eef3f6; border-radius: 5px; }
+.family-product-fill { display: block; height: 100%; background: var(--navy); border-radius: 5px; }
+.family-products-with-negative .family-product-track::before {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 50%;
+  border-left: 1px solid var(--slate);
+}
+.family-products-with-negative .family-product-fill { position: absolute; left: 50%; }
+.family-products-with-negative .family-product-fill[data-negative] { left: auto; right: 50%; }
+.family-product-name { overflow-wrap: anywhere; }
+.family-product-total { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 650px) {
+  .family-product-bar { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 5px; }
+  .family-product-track { grid-column: 1 / -1; grid-row: 2; }
+}

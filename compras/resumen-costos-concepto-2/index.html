@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="/pacific-web-demo/mock/transport.js"></script>
+<script src="/pacific-web-demo/mock/compras.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pacific · Compras2 · Resumen Costos Concepto 2</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/pacific-web-demo/static/styles.css">
+  <link rel="stylesheet" href="/pacific-web-demo/static/sales.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/sales-view-catalog.css">
+  <link rel="stylesheet" href="/pacific-web-demo/compras/static/compras2-dim.css">
+  <script defer src="/pacific-web-demo/finanzas/static/sales-view-catalog.js"></script>
+
+<link rel="stylesheet" href="/pacific-web-demo/compras/static/compras2-oc.css"><link rel="stylesheet" href="/pacific-web-demo/compras/static/resumen-costos.css"><script defer src="/pacific-web-demo/compras/static/resumen-costos.js"></script></head>
+<body>
+
+<a class="skip" href="#mainContent">Ir al contenido</a>
+<button class="backdrop-close" id="mobileBackdrop" aria-label="Cerrar menú"></button>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="/pacific-web-demo/static/assets/pacific-logo.png" alt="Pacific Mercado de Mar" width="83" height="83"><div class="brand-label">Inteligencia<br>de negocio</div></div>
+  <div class="nav-label eyebrow">Espacio de trabajo</div>
+  <nav class="nav-list" aria-label="Módulos">
+    <a class="nav-btn active" href="/pacific-web-demo/compras/dim/" aria-current="page"><span data-icon="grid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Compras e importaciones</a>
+    <a class="nav-btn" href="/pacific-web-demo/ventas/"><span data-icon="trend"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 6-6 5 4 7-9M15 5h6v6"/></svg></span>Ventas</a>
+    <a class="nav-btn" href="/pacific-web-demo/finanzas/"><span data-icon="wallet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18M15 12h6v5h-6zM16 14.5h1"/></svg></span>Finanzas</a>
+    <button class="nav-btn" disabled><span data-icon="shield"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg></span>Cumplimiento <span class="sub">Después</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="sandbox-tag"><span class="dot"></span>Demostración</div><p id="sidebarSource">Datos de demostración</p></div>
+</aside>
+<div class="main" id="appMain">
+  <header class="topbar">
+    <button class="mobile-menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+    <div class="crumb"><span>Pacific</span><span>/</span><strong>Compras e Importaciones</strong></div>
+    <div class="top-right"><span class="pill demo" id="sourceBadge">Datos de demostración</span><button class="top-link" data-review>Origen y alcance</button><div class="avatar" id="companyAvatar" aria-label="Compañía 1">C1</div></div>
+  </header>
+
+  <main class="workspace dim-workspace cmp-workspace costs-workspace"
+      id="mainContent" tabindex="-1" data-api="/api/v1/compras/resumen-costos-concepto-2"
+      data-selection="[[&quot;year&quot;, &quot;2025&quot;], [&quot;year&quot;, &quot;2026&quot;], [&quot;state&quot;, &quot;Cumplido&quot;]]"
+      data-views="[&quot;Documento de Importación DIM&quot;, &quot;Comparativo DIM&quot;, &quot;Resumen Costos Concepto&quot;, &quot;Resumen Costos Concepto 2&quot;, &quot;Comparativa Costos Impo&quot;]"
+      data-routes="{&quot;Documento de Importación DIM&quot;: &quot;/compras/dim&quot;, &quot;Comparativo DIM&quot;: &quot;/compras/comparativo-dim&quot;, &quot;Resumen Costos Concepto&quot;: &quot;/compras/resumen-costos-concepto&quot;, &quot;Resumen Costos Concepto 2&quot;: &quot;/compras/resumen-costos-concepto-2&quot;, &quot;Comparativa Costos Impo&quot;: &quot;/compras/comparativa-costos-impo&quot;}">
+  <div class="heading-row"><div><h1>Compras e importaciones</h1>
+    <p class="subtitle">Compras2 · Datos de demostración</p></div></div>
+  <nav class="sales-report-nav" aria-label="Informes de Compras e Importaciones"><div class="sales-report-buttons">
+    <a class="sales-report-button" aria-current="page" href="/pacific-web-demo/compras/dim/">Compras2</a></div></nav>
+  <div class="dim-view-heading sales-report-heading"><h2>Resumen Costos Concepto 2</h2>
+    <button class="btn view-catalog-trigger" id="dimCatalog" type="button">
+      <span class="view-catalog-trigger-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cambiar vista
+    </button>
+  </div>
+  <form class="panel sales-inline-filters cmp-filters" id="costFilters" aria-label="Filtros de Resumen Costos Concepto 2">
+    <div class="sales-inline-filter-grid"><div class="sales-inline-filter sales-control" data-filter="year">
+  <label id="cost-year-label" for="cost-year-trigger">Year</label>
+  <button class="finance-dropdown-trigger" id="cost-year-trigger" type="button"
+          aria-labelledby="cost-year-label cost-year-value" aria-expanded="false"
+          aria-controls="cost-year-options" popovertarget="cost-year-options">
+    <span id="cost-year-value">Todos</span>
+  </button>
+  <div class="finance-dropdown-options cmp-filter-options" id="cost-year-options"
+       popover="auto" role="group" aria-labelledby="cost-year-label" tabindex="0" autofocus>
+    <button class="finance-dropdown-all" type="button" aria-pressed="true">Todos</button>
+    <p class="finance-dropdown-status" role="status"></p>
+    <div class="finance-dropdown-list"></div>
+  </div>
+</div><div class="sales-inline-filter sales-control" data-filter="month">
+  <label id="cost-month-label" for="cost-month-trigger">Month</label>
+  <button class="finance-dropdown-trigger" id="cost-month-trigger" type="button"
+          aria-labelledby="cost-month-label cost-month-value" aria-expanded="false"
+          aria-controls="cost-month-options" popovertarget="cost-month-options">
+    <span id="cost-month-value">Todos</span>
+  </button>
+  <div class="finance-dropdown-options cmp-filter-options" id="cost-month-options"
+       popover="auto" role="group" aria-labelledby="cost-month-label" tabindex="0" autofocus>
+    <button class="finance-dropdown-all" type="button" aria-pressed="true">Todos</button>
+    <p class="finance-dropdown-status" role="status"></p>
+    <div class="finance-dropdown-list"></div>
+  </div>
+</div><div class="sales-inline-filter sales-control" data-filter="state">
+  <label id="cost-state-label" for="cost-state-trigger">Estado</label>
+  <button class="finance-dropdown-trigger" id="cost-state-trigger" type="button"
+          aria-labelledby="cost-state-label cost-state-value" aria-expanded="false"
+          aria-controls="cost-state-options" popovertarget="cost-state-options">
+    <span id="cost-state-value">Todos</span>
+  </button>
+  <div class="finance-dropdown-options cmp-filter-options" id="cost-state-options"
+       popover="auto" role="group" aria-labelledby="cost-state-label" tabindex="0" autofocus>
+    <button class="finance-dropdown-all" type="button" aria-pressed="true">Todos</button>
+    <p class="finance-dropdown-status" role="status"></p>
+    <div class="finance-dropdown-list"></div>
+  </div>
+</div><div class="sales-inline-filter sales-control" data-filter="provider">
+  <label id="cost-provider-label" for="cost-provider-trigger">PROVEEDOR, DO</label>
+  <button class="finance-dropdown-trigger" id="cost-provider-trigger" type="button"
+          aria-labelledby="cost-provider-label cost-provider-value" aria-expanded="false"
+          aria-controls="cost-provider-options" popovertarget="cost-provider-options">
+    <span id="cost-provider-value">Todos</span>
+  </button>
+  <div class="finance-dropdown-options cmp-filter-options" id="cost-provider-options"
+       popover="auto" role="group" aria-labelledby="cost-provider-label" tabindex="0" autofocus>
+    <button class="finance-dropdown-all" type="button" aria-pressed="true">Todos</button>
+    <p class="finance-dropdown-status" role="status"></p>
+    <div class="finance-dropdown-list"></div>
+  </div>
+</div><div class="sales-inline-filter sales-control" data-filter="origen">
+  <label id="cost-origen-label" for="cost-origen-trigger">C. Origen</label>
+  <button class="finance-dropdown-trigger" id="cost-origen-trigger" type="button"
+          aria-labelledby="cost-origen-label cost-origen-value" aria-expanded="false"
+          aria-controls="cost-origen-options" popovertarget="cost-origen-options">
+    <span id="cost-origen-value">Todos</span>
+  </button>
+  <div class="finance-dropdown-options cmp-filter-options" id="cost-origen-options"
+       popover="auto" role="group" aria-labelledby="cost-origen-label" tabindex="0" autofocus>
+    <button class="finance-dropdown-all" type="button" aria-pressed="true">Todos</button>
+    <p class="finance-dropdown-status" role="status"></p>
+    <div class="finance-dropdown-list"></div>
+  </div>
+</div><div class="sales-inline-filter sales-control" data-filter="nacionalizacion">
+  <label id="cost-nacionalizacion-label" for="cost-nacionalizacion-trigger">C. Nacionalización</label>
+  <button class="finance-dropdown-trigger" id="cost-nacionalizacion-trigger" type="button"
+          aria-labelledby="cost-nacionalizacion-label cost-nacionalizacion-value" aria-expanded="false"
+          aria-controls="cost-nacionalizacion-options" popovertarget="cost-nacionalizacion-options">
+    <span id="cost-nacionalizacion-value">Todos</span>
+  </button>
+  <div class="finance-dropdown-options cmp-filter-options" id="cost-nacionalizacion-options"
+       popover="auto" role="group" aria-labelledby="cost-nacionalizacion-label" tabindex="0" autofocus>
+    <button class="finance-dropdown-all" type="button" aria-pressed="true">Todos</button>
+    <p class="finance-dropdown-status" role="status"></p>
+    <div class="finance-dropdown-list"></div>
+  </div>
+</div><div class="sales-inline-filter sales-control" data-filter="destino">
+  <label id="cost-destino-label" for="cost-destino-trigger">C. Destino</label>
+  <button class="finance-dropdown-trigger" id="cost-destino-trigger" type="button"
+          aria-labelledby="cost-destino-label cost-destino-value" aria-expanded="false"
+          aria-controls="cost-destino-options" popovertarget="cost-destino-options">
+    <span id="cost-destino-value">Todos</span>
+  </button>
+  <div class="finance-dropdown-options cmp-filter-options" id="cost-destino-options"
+       popover="auto" role="group" aria-labelledby="cost-destino-label" tabindex="0" autofocus>
+    <button class="finance-dropdown-all" type="button" aria-pressed="true">Todos</button>
+    <p class="finance-dropdown-status" role="status"></p>
+    <div class="finance-dropdown-list"></div>
+  </div>
+</div></div>
+    <div class="sales-inline-filter-actions">
+      <button class="btn primary" type="submit">Aplicar filtros</button>
+      <button class="btn ghost" type="button" id="costReset">Limpiar filtros</button>
+    </div>
+  </form>
+  <p class="error-box" id="costError" role="alert" hidden></p>
+  <p class="paridad-pendiente" id="costNotice" hidden></p>
+
+
+<section class="panel dim-panel cmp-panel" data-panel="trm" aria-labelledby="cmp-title-trm">
+  <div class="panel-head dim-panel-head">
+    <div><h3 id="cmp-title-trm">TRM por Ref</h3><p data-count></p></div>
+  </div>
+  <div id="cmp-panel-trm">
+    <div class="table-wrap dim-table-wrap" tabindex="0" role="region" aria-label="TRM por Ref">
+      <table class="dim-table"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <div class="cmp-pagination">
+      <span role="status" data-range></span>
+      <button type="button" class="btn secondary" data-step="-1" aria-label="Página anterior de TRM por Ref" disabled>Anterior</button>
+      <button type="button" class="btn secondary" data-step="1" aria-label="Página siguiente de TRM por Ref" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+<section class="panel dim-panel cmp-panel" data-panel="origen" aria-labelledby="cmp-title-origen">
+  <div class="panel-head dim-panel-head">
+    <div><h3 id="cmp-title-origen">C_ORIGEN</h3><p data-count></p></div>
+  </div>
+  <div id="cmp-panel-origen">
+    <div class="table-wrap dim-table-wrap" tabindex="0" role="region" aria-label="C_ORIGEN">
+      <table class="dim-table"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <div class="cmp-pagination">
+      <span role="status" data-range></span>
+      <button type="button" class="btn secondary" data-step="-1" aria-label="Página anterior de C_ORIGEN" disabled>Anterior</button>
+      <button type="button" class="btn secondary" data-step="1" aria-label="Página siguiente de C_ORIGEN" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+<section class="panel dim-panel cmp-panel" data-panel="nacionalizacion" aria-labelledby="cmp-title-nacionalizacion">
+  <div class="panel-head dim-panel-head">
+    <div><h3 id="cmp-title-nacionalizacion">C_NACIONALIZACION</h3><p data-count></p></div>
+  </div>
+  <div id="cmp-panel-nacionalizacion">
+    <div class="table-wrap dim-table-wrap" tabindex="0" role="region" aria-label="C_NACIONALIZACION">
+      <table class="dim-table"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <div class="cmp-pagination">
+      <span role="status" data-range></span>
+      <button type="button" class="btn secondary" data-step="-1" aria-label="Página anterior de C_NACIONALIZACION" disabled>Anterior</button>
+      <button type="button" class="btn secondary" data-step="1" aria-label="Página siguiente de C_NACIONALIZACION" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+<section class="panel dim-panel cmp-panel" data-panel="destino" aria-labelledby="cmp-title-destino">
+  <div class="panel-head dim-panel-head">
+    <div><h3 id="cmp-title-destino">C_DESTINO</h3><p data-count></p></div>
+  </div>
+  <div id="cmp-panel-destino">
+    <div class="table-wrap dim-table-wrap" tabindex="0" role="region" aria-label="C_DESTINO">
+      <table class="dim-table"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <div class="cmp-pagination">
+      <span role="status" data-range></span>
+      <button type="button" class="btn secondary" data-step="-1" aria-label="Página anterior de C_DESTINO" disabled>Anterior</button>
+      <button type="button" class="btn secondary" data-step="1" aria-label="Página siguiente de C_DESTINO" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+<section class="panel dim-panel cmp-panel" data-panel="provider" aria-labelledby="cmp-title-provider">
+  <div class="panel-head dim-panel-head">
+    <div><h3 id="cmp-title-provider">C_PROVEEDOR</h3><p data-count></p></div>
+  </div>
+  <div id="cmp-panel-provider">
+    <div class="table-wrap dim-table-wrap" tabindex="0" role="region" aria-label="C_PROVEEDOR">
+      <table class="dim-table"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <div class="cmp-pagination">
+      <span role="status" data-range></span>
+      <button type="button" class="btn secondary" data-step="-1" aria-label="Página anterior de C_PROVEEDOR" disabled>Anterior</button>
+      <button type="button" class="btn secondary" data-step="1" aria-label="Página siguiente de C_PROVEEDOR" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+<section class="panel dim-panel cmp-panel" data-panel="general" aria-labelledby="cmp-title-general">
+  <div class="panel-head dim-panel-head">
+    <div><h3 id="cmp-title-general">Importaciones General</h3><p data-count></p></div>
+  </div>
+  <div id="cmp-panel-general">
+    <div class="table-wrap dim-table-wrap" tabindex="0" role="region" aria-label="Importaciones General">
+      <table class="dim-table"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <div class="cmp-pagination">
+      <span role="status" data-range></span>
+      <button type="button" class="btn secondary" data-step="-1" aria-label="Página anterior de Importaciones General" disabled>Anterior</button>
+      <button type="button" class="btn secondary" data-step="1" aria-label="Página siguiente de Importaciones General" disabled>Siguiente</button>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<dialog class="view-catalog dim-source-dialog" id="dimSourceDialog" aria-labelledby="dimSourceTitle">
+  <header class="view-catalog-header">
+    <h2 id="dimSourceTitle">Origen y alcance</h2>
+    <button class="view-catalog-dismiss" id="dimCloseSource" type="button" aria-label="Cerrar origen y alcance">×</button>
+  </header>
+  <div class="dim-source-body"><p>Compañía 1 · Datos de demostración.</p><p>Importaciones y proveedores de ejemplo creados para interactuar con Compras2. Cobertura de muestra en 2025 y 2026. Importes en COP o USD según cada columna.</p></div>
+</dialog>
+<noscript><p class="noscript-note">Activa JavaScript para consultar el lote y aplicar filtros.</p></noscript>
+</body>
+</html>

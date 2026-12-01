@@ -1,0 +1,41 @@
+#salesMain[data-pareto-view] #salesScope { display: none; }
+#salesMain[data-pareto-view] .sales-general-scope { display: block; }
+.pareto-filters { margin-top: 0; }
+.pareto-filters .pareto-primary-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pareto-multiple-filters { display: grid; grid-template-columns: minmax(8rem, .55fr) repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.pareto-checkbox-field { border: 1px solid var(--line); border-radius: 6px; min-width: 0; margin: 0; padding: 7px 9px; }
+.pareto-checkbox-field legend { color: var(--muted); font-weight: 700; font-size: 12px; padding: 0 4px; }
+.pareto-checkbox-field input[type=search] {
+  min-height: 32px; width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px;
+  font: inherit; font-size: 12px; color: var(--navy); margin-bottom: 4px;
+}
+.pareto-options { overflow: auto; max-height: 4.5rem; display: grid; }
+.pareto-options-inline { display: flex; flex-wrap: wrap; align-content: start; gap: 2px 12px; }
+.pareto-options label { display: flex; align-items: center; gap: 6px; color: var(--navy); font-size: 12px; padding: 2px 0; }
+.pareto-options label[hidden] { display: none; }
+.pareto-options input { accent-color: var(--navy); }
+.sales-pareto-view > .general-context { margin-block: 12px; }
+.sales-pareto-view .pareto-date-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 14px; }
+.pareto-cross-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 12px; }
+.pareto-cross-selection strong { font-size: 12px; }
+.pareto-cross-selection[hidden], .pareto-date-cards[hidden] { display: none; }
+.pareto-status { color: var(--muted); font-size: 12px; }
+.pareto-status:empty { display: none; }
+.pareto-panels { display: grid; gap: 14px; min-width: 0; }
+.pareto-panels[hidden] { display: none; }
+.pareto-panels > section { min-width: 0; }
+.pareto-table { max-height: 22rem; }
+.pareto-table th[scope=row] { min-width: 15rem; }
+.pareto-table th[scope=col], .pareto-table .numeric { white-space: nowrap; }
+.pareto-table .text-btn { text-align: start; white-space: normal; }
+.pareto-customer-row.is-current { background: #edf3f6; }
+.pareto-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.pareto-pagination button:disabled { cursor: default; opacity: .5; }
+@media (max-width: 1000px) {
+  .pareto-filters .pareto-primary-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 615px) {
+  .pareto-filters .pareto-primary-filters, .pareto-multiple-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pareto-checkbox-field:first-child { grid-column: 1 / -1; }
+  .pareto-pagination { justify-content: space-between; }
+}

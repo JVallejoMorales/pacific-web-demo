@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="/pacific-web-demo/mock/transport.js"></script>
+<script src="/pacific-web-demo/mock/finanzas.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pacific · Finanzas</title>
+  <script src="/pacific-web-demo/finanzas/static/demo-vista.js" data-finance-shell="cartera-vendedor"></script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/styles.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/sales.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/sales-view-catalog.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/sales-inline-filters.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/sales-summary-visuals.css">
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance.css">
+  
+  
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-comer-fin-h399.css">
+  
+  
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-position-h433.css">
+  
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-filter-dropdown.css">
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-cxp-bancos-h447.css">
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-diferencia-cambio-h453.css">
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-variaciones-gastos-h455.css">
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-ejecucion-gastos-h458.css">
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-presupuesto-nomina-h459.css">
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-ppto-cc-h460.css">
+  
+  <link rel="stylesheet" href="/pacific-web-demo/finanzas/static/financiero/finance-er-direccion-h461.css">
+  
+  
+<link rel="stylesheet" href="/pacific-web-demo/finanzas/static/finance-cartera-p02.css"><script defer src="/pacific-web-demo/finanzas/static/finance-cartera-p02.js"></script></head>
+<body class="sales-page finance-workspace">
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+  <symbol id="fin-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="fin-sales" viewBox="0 0 24 24"><path d="M3 18l6-6 4 4 8-9m-6 0h6v6"/></symbol>
+  <symbol id="fin-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 10h5v4h-5a2 2 0 0 1 0-4zM6 8h5"/></symbol>
+  <symbol id="fin-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9zM9 12l2 2 4-4"/></symbol>
+  <symbol id="fin-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+<a class="skip" href="#mainContent">Ir al contenido</a>
+<button class="backdrop-close" id="financeNavBackdrop" aria-label="Cerrar menú" hidden></button>
+<aside class="sidebar" id="financeSidebar">
+  <div class="brand"><img src="/pacific-web-demo/finanzas/static/financiero/assets/pacific-logo.png" alt="Pacific Mercado de Mar" width="83" height="83"><div class="brand-label">Inteligencia<br>de negocio</div></div>
+  <div class="nav-label eyebrow">Espacio de trabajo</div>
+  <nav class="nav-list" aria-label="Módulos">
+    <a class="nav-btn" href="/pacific-web-demo/compras/dim/"><svg class="icon" aria-hidden="true"><use href="#fin-grid"/></svg>Compras e importaciones</a>
+    <a class="nav-btn" href="/pacific-web-demo/ventas/"><svg class="icon" aria-hidden="true"><use href="#fin-sales"/></svg>Ventas</a>
+    
+    
+    <a class="nav-btn active" href="/pacific-web-demo/finanzas/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#fin-wallet"/></svg>Finanzas</a>
+    <button class="nav-btn" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#fin-shield"/></svg>Cumplimiento <span class="sub">Después</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="sandbox-tag"><span class="dot"></span>Demostración</div><p>Finanzas · Solo lectura</p></div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="mobile-menu" id="financeNavToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="financeSidebar"><svg class="icon" aria-hidden="true"><use href="#fin-menu"/></svg></button>
+    <div class="crumb"><span>Pacific</span><span aria-hidden="true">/</span><strong>Finanzas</strong></div>
+    <div class="top-right">
+      <span class="pill demo" id="financeSourcePill"><span class="dot"></span><span id="financeSourceText">Datos de demostración</span></span>
+      <button class="top-link" id="financeOriginToggle" type="button" aria-expanded="false" aria-controls="financeOrigin">Origen y alcance</button>
+    </div>
+  </header>
+  <main class="workspace sales-workspace" id="mainContent" tabindex="-1">
+    <div class="heading-row">
+      <div><p class="eyebrow">Información contable</p><h1>Finanzas</h1><p class="subtitle" id="financeCompany">Compañía 1 · Demostración</p></div>
+    </div>
+<div class="sales-report-heading">
+  <h2 class="sales-report-title" tabindex="-1">Cartera Vendedor Cuenta</h2>
+  <a class="btn" href="/pacific-web-demo/finanzas/">Volver a Finanzas</a>
+</div>
+<section class="panel" id="financeOrigin" hidden aria-label="Origen y alcance">
+  <p id="carteraSource"></p>
+</section>
+<form class="panel sales-inline-filters" id="carteraFilters" aria-label="Filtros de la vista">
+  <div class="sales-inline-filter-grid finance-filter-grid">
+    <div class="sales-inline-filter finance-filter-field">
+      <label for="carteraPeriod">Período</label><select id="carteraPeriod" disabled></select>
+    </div>
+    <div class="sales-inline-filter finance-filter-field">
+      <label for="carteraSeller">Vendedor</label><select id="carteraSeller" disabled></select>
+    </div>
+    <div class="sales-inline-filter finance-filter-field">
+      <label for="carteraThird">Tercero</label><select id="carteraThird" disabled></select>
+    </div>
+    <div class="sales-inline-filter finance-filter-field">
+      <button type="submit" class="btn primary" id="carteraApply" disabled>Aplicar filtros</button>
+    </div>
+  </div>
+</form>
+<p id="carteraStatus" role="status">Cargando Cartera…</p>
+<section class="cartera-metrics" id="carteraMetrics" aria-label="Indicadores de cartera" hidden></section>
+<section class="panel" id="carteraMatrix" aria-label="Indicador de cartera por vendedor y tercero" hidden>
+  <div class="panel-head"><h3>Indicador de cartera por vendedor y tercero</h3></div>
+  <div class="table-wrap cartera-table-wrap" tabindex="0" aria-label="Matriz por período">
+    <table id="carteraTable">
+      <thead></thead><tbody></tbody><tfoot></tfoot>
+    </table>
+  </div>
+</section>
+</main></div></body></html>

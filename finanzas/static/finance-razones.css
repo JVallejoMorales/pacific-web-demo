@@ -1,0 +1,177 @@
+#razonesApp {
+  min-width: 0;
+}
+
+#razonesFields {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+#razonesApp [hidden] {
+  display: none;
+}
+
+.razones-apply .btn {
+  align-self: flex-end;
+}
+
+.razones-units {
+  position: relative;
+}
+
+.razones-units summary {
+  background: var(--white, #fff);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 9px 12px;
+}
+
+.razones-unit-menu {
+  background: var(--white, #fff);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: min(18rem, 50vh);
+  max-width: calc(100vw - 3rem);
+  min-width: 100%;
+  overflow: auto;
+  padding: 6px;
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 4;
+}
+
+#razonesUnitList label {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  padding: 7px;
+}
+
+#razonesUnitList input {
+  flex: 0 0 auto;
+  margin: 0;
+  min-height: 0;
+  width: auto;
+}
+
+#razonesStatus,
+.razones-note {
+  margin: 12px 0;
+}
+
+.razones-note {
+  color: var(--muted);
+}
+
+.razones-metrics {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 14px 0;
+}
+
+.razones-metrics article {
+  min-width: 0;
+  padding: 12px;
+}
+
+.razones-metrics article p {
+  color: var(--muted);
+  margin: 0 0 7px;
+}
+
+.razones-metrics article strong {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.razones-matrix {
+  margin-top: 14px;
+  min-width: 0;
+}
+
+.razones-scroll {
+  max-height: min(38rem, 67vh);
+  max-width: 100%;
+  overflow: auto;
+}
+
+.razones-matrix table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.razones-matrix :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 11px;
+  white-space: nowrap;
+}
+
+.razones-matrix thead {
+  background: var(--white, #fff);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.razones-matrix thead th {
+  text-align: center;
+}
+
+.razones-matrix .razones-axis {
+  background: var(--white, #fff);
+  left: 0;
+  max-width: min(19rem, 50vw);
+  overflow-wrap: anywhere;
+  position: sticky;
+  text-align: left;
+  white-space: normal;
+  z-index: 1;
+}
+
+.razones-matrix td {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.razones-matrix tfoot {
+  font-weight: 700;
+}
+
+.razones-expand {
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+}
+
+.razones-expand::before {
+  content: "+";
+  margin-right: 0.5rem;
+}
+
+.razones-expand[aria-expanded="true"]::before {
+  content: "−";
+}
+
+.razones-asiento .razones-axis {
+  font-weight: 400;
+  padding-left: 2.25rem;
+}
+
+.razones-matrix .razones-row-status td {
+  color: var(--muted);
+  text-align: left;
+  white-space: normal;
+}
+
+@media (max-width: 420px) {
+  .razones-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

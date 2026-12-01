@@ -1,0 +1,130 @@
+.finance-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid #cbd7e0;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+  font: 400 12px var(--font-body, Roboto, sans-serif);
+  text-align: start;
+}
+
+.finance-dropdown-trigger span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finance-dropdown-trigger::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.finance-dropdown-trigger[aria-expanded="true"]::after {
+  transform: rotate(225deg) translateY(-2px);
+}
+
+.finance-dropdown-options {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto 12px 12px;
+  width: min(22rem, calc(100% - 24px));
+  max-height: min(20rem, 44dvh);
+  margin: 0 auto;
+  padding: 5px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  border: 0;
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 5px 18px #17325230;
+  color: var(--navy);
+  font: 400 13px var(--font-body, Roboto, sans-serif);
+}
+
+@supports (position-area: bottom span-right) {
+  .finance-dropdown-options {
+    inset: auto;
+    width: min(22rem, calc(100vw - 24px));
+    margin: 4px 0;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    justify-self: start;
+    align-self: start;
+  }
+
+  @media (max-width: 740px) {
+    .finance-dropdown-options {
+      position-area: bottom span-all;
+      position-try-fallbacks: flip-block;
+      justify-self: center;
+    }
+  }
+}
+
+.finance-dropdown-all,
+.finance-dropdown-list label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.finance-dropdown-all {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.finance-dropdown-list input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--navy);
+}
+
+.finance-dropdown-trigger:hover,
+.finance-dropdown-all:is(:hover, [aria-pressed="true"]),
+.finance-dropdown-list label:is(:hover, :focus-within, :has(:checked)) {
+  background: #edf3f7;
+}
+
+.finance-dropdown-trigger:focus-visible,
+.finance-dropdown-options:focus-visible,
+.finance-dropdown-all:focus-visible,
+.finance-dropdown-list input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+
+.finance-dropdown-status { padding: 7px 8px; }
+.finance-dropdown-status:empty { display: none; }
+
+@media (pointer: coarse) {
+  .finance-dropdown-trigger,
+  .finance-dropdown-all,
+  .finance-dropdown-list label {
+    min-height: 44px;
+  }
+}

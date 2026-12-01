@@ -1,0 +1,152 @@
+.dim-workspace .sales-report-nav {
+  margin-bottom: 20px;
+}
+
+.dim-workspace .sales-report-button {
+  text-decoration: none;
+}
+
+.dim-workspace .sales-report-button[aria-current="page"] {
+  border-bottom-color: var(--orange);
+  color: var(--navy2);
+  font-weight: 700;
+}
+
+.dim-view-heading,
+.dim-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dim-view-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dim-view-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.25rem;
+}
+
+.dim-view-actions a {
+  color: var(--navy);
+  text-underline-offset: 3px;
+}
+
+.dim-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+  align-items: end;
+}
+
+.dim-filters[data-dim-detail]:not([data-dim-detail=""]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+}
+
+.dim-panel {
+  min-width: 0;
+}
+
+.dim-cost-panel .dim-table-wrap {
+  max-height: 260px;
+}
+
+.dim-panel-head {
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+
+.dim-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-totals dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.dim-totals dd {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dim-table-wrap {
+  max-height: 590px;
+  overflow: auto;
+}
+
+.dim-table {
+  width: 100%;
+  min-width: 720px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+}
+
+.dim-table:not(.dim-cost-table) tbody td:nth-child(3),
+.dim-cost-table tbody td:nth-child(2) {
+  min-width: 12rem;
+  white-space: normal;
+}
+
+.dim-table .numeric {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.dim-source-body {
+  padding: 0 24px 24px;
+  max-width: 60ch;
+}
+
+.dim-menu-bars {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+@media (max-width: 850px) {
+  .dim-filters,
+  .dim-filters[data-dim-detail]:not([data-dim-detail=""]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .dim-filters:not([data-dim-detail=""]) #dimApply {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 650px) {
+  .topbar .crumb,
+  .topbar .avatar {
+    display: none;
+  }
+
+  .topbar .top-right .top-link {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .dim-filters,
+  .dim-filters[data-dim-detail]:not([data-dim-detail=""]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

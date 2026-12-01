@@ -1,0 +1,54 @@
+#salesMain[data-month-to-month-view] #salesScope,
+body:has(#salesMain[data-month-to-month-view]:not([hidden])) :is(#salesBadge,#salesSourceBadge,#salesSidebarSource) { display: none !important; }
+#salesMain[data-month-to-month-view] .sales-general-scope { display: block; }
+.month-to-month-filters { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; }
+.sales-month-to-month > .general-context { margin-block: 12px; }
+.month-to-month-status:empty, .month-to-month-panels[hidden] { display: none; }
+.month-to-month-status { color: var(--muted); font-size: 12px; }
+.month-to-month-panels { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); align-items: start; gap: 14px; }
+.month-to-month-panels > * { min-width: 0; }
+:is([data-finance-client-month], [data-budget-month]) .month-to-month-panels { grid-template-columns: minmax(0, 1fr); }
+:is([data-finance-client-month], [data-budget-month]) .month-row-label > span { overflow-wrap: anywhere; }
+[data-finance-client-month] .month-to-month-filters { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+[data-finance-client-month] label:has(> input[name="warehouse"]) { white-space: pre-wrap; }
+.month-column-level { display: flex; align-items: center; gap: 7px; width: fit-content; margin-bottom: 10px; font-size: 12px; }
+.month-column-level select { min-height: 32px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--navy); font: inherit; }
+.month-to-month-panels .client-state-table { max-height: 34rem; }
+.month-to-month-panels .client-state-table table { width: max-content; min-width: 100%; }
+.month-to-month-panels table :is(th,td) { white-space: nowrap; padding-inline: 8px; }
+.month-to-month-panels table td { min-width: 5.8rem; }
+.month-to-month-panels table thead { position: sticky; top: 0; z-index: 2; background: var(--white); }
+.month-to-month-panels table tfoot { z-index: 3; }
+.month-to-month-panels table thead th { position: static; }
+.month-to-month-panels table [scope="colgroup"] { text-align: center; background: #edf3f6; }
+.month-to-month-panels table [scope="colgroup"] + [scope="colgroup"] { border-inline-start: 1px solid var(--line); }
+.month-to-month-panels .month-group-start { border-inline-start: 1px solid var(--line); }
+.month-to-month-panels table th[scope="row"], .month-to-month-panels table th[rowspan] { position: sticky; left: 0; z-index: 1; width: 13.4rem; min-width: 13.4rem; max-width: 13.4rem; white-space: normal; }
+.month-to-month-panels table th[rowspan] { padding: 12px 8px; background: var(--white); }
+.month-row-label { display: flex; align-items: baseline; gap: 5px; padding-inline-start: calc(13px * var(--month-depth)); }
+.month-row-label button { text-align: start; overflow-wrap: anywhere; }
+.month-to-month-panels table .month-expand { flex: 0 0 18px; text-align: center; }
+.month-to-month-panels .month-subtotal, .month-to-month-panels .month-grand { background: #f0f5f7; }
+.month-to-month-panels button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+.month-margin-icon { display: inline-block; width: 8px; height: 8px; margin-inline-end: 5px; border-radius: 50%; background: var(--margin-color); }
+.month-margin-icon[data-margin="negativo"] { --margin-color: #273240; }
+.month-margin-icon[data-margin="bajo"] { --margin-color: #bd464a; }
+.month-margin-icon[data-margin="medio"] { --margin-color: #ad7229; }
+.month-margin-icon[data-margin="alto"] { --margin-color: #387b67; }
+.month-margin-icon[data-margin="superior"] { --margin-color: #a54883; }
+.sales-month-to-month .general-donut { grid-template-columns: minmax(0, 1fr) minmax(110px, .85fr); }
+.sales-month-to-month .general-donut-figure { grid-row: auto; }
+.sales-month-to-month .general-donut-slice.is-muted { opacity: .25; }
+@media (max-width: 1650px) { .month-to-month-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1450px) { [data-finance-client-month] .month-to-month-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1190px) {
+  .month-to-month-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .month-to-month-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .month-to-month-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-finance-client-month] .month-to-month-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .month-to-month-panels table th[scope="row"], .month-to-month-panels table th[rowspan] { min-width: 8.5rem; max-width: 9.5rem; }
+  .sales-month-to-month .general-donut { grid-template-columns: minmax(0, 1fr); }
+  .sales-month-to-month .general-donut-figure { grid-row: 1; }
+}

@@ -1,0 +1,107 @@
+#salesMain[data-sales-comparison="annual"] #salesScope { display: none; }
+#salesMain[data-sales-comparison="annual"] .sales-general-scope { display: block; }
+
+.annual-filter-title { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.annual-years { display: flex; flex-wrap: wrap; gap: 7px; }
+.annual-chip {
+  min-height: 36px;
+  padding: 6px 15px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 500;
+  font-size: 12px;
+  cursor: pointer;
+}
+.annual-chip:hover { background: var(--bg); }
+.annual-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.annual-content > .general-context { margin: 12px 0; }
+.annual-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.annual-matrix-control { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.annual-matrix-control .annual-chip { min-height: 30px; padding-inline: 10px; }
+.annual-detail-context { margin: 0 0 7px; font-size: 12px; }
+.annual-table-scroll { max-height: 21rem; overflow: auto; }
+.annual-table-scroll .sales-table { min-width: 0; width: 100%; }
+.annual-table-scroll th[scope="col"] { position: sticky; top: 0; z-index: 1; }
+.annual-table-scroll th[scope="col"]:nth-last-child(-n+2) { text-align: right; }
+.annual-table-scroll th[scope="col"]:first-child { text-align: left; }
+.annual-table-scroll td { white-space: nowrap; }
+.annual-table-scroll tfoot { position: sticky; bottom: 0; background: #eef5f4; }
+.annual-table-scroll .general-total :is(th, td) { background: #eef5f4; }
+.annual-table-scroll .general-matrix-table th[scope="row"] { font-weight: 500; }
+.annual-table-scroll .general-matrix-table .general-total th { font-weight: 700; }
+.annual-table-scroll .general-unit-toggle { text-align: start; }
+.annual-table-scroll .general-matrix-table .general-seller-row th { white-space: normal; overflow-wrap: anywhere; }
+.annual-month-table th:nth-child(2) { text-align: left; width: 36%; }
+.annual-month-table .text-btn { font-size: 12px; text-align: start; }
+.annual-month-selected { background: #edf3f6; }
+.annual-month-selected .text-btn { color: var(--navy); font-weight: 700; }
+.annual-month-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 4px 10px; }
+
+.sales-annual [data-series="sales"] { --series: var(--navy); }
+.sales-annual [data-series="prior"] { --series: var(--orange); }
+.annual-bars {
+  display: grid;
+  position: relative;
+  grid-template-rows: repeat(2, 7px);
+  gap: 3px;
+  min-width: 2.75rem;
+}
+.annual-track { display: block; position: relative; }
+.annual-fill { display: block; position: absolute; background: var(--series); border-radius: 3px; }
+.annual-bars .annual-fill { inset: 0 auto 0 var(--annual-start); width: var(--annual-length); }
+.annual-bars::before,
+.annual-columns::before { position: absolute; content: ''; background: var(--line); }
+.annual-bars::before { inset: 0 auto 0 var(--annual-zero); width: 1px; }
+.annual-bars.has-highlight .annual-fill:not(.annual-highlight) { opacity: .3; }
+.annual-bars .annual-highlight { z-index: 1; }
+
+.annual-list-scroll, .annual-multiples { overflow-y: auto; max-height: 25rem; padding-inline-end: 5px; }
+.annual-seller-list { list-style: none; margin: 0; padding: 0; }
+.annual-seller {
+  display: grid;
+  grid-template-columns: minmax(100px, 2.15fr) minmax(65px, 3fr) minmax(100px, max-content);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 5px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12px;
+}
+.annual-category { overflow-wrap: anywhere; }
+.annual-seller-amounts { display: grid; gap: 2px; text-align: end; font-variant-numeric: tabular-nums; }
+
+.annual-multiples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.annual-multiple { border: 1px solid var(--line); border-radius: 8px; padding: 8px; min-width: 0; }
+.annual-multiple h4 { margin: 0; color: var(--navy); font-size: 11px; overflow-wrap: anywhere; }
+.annual-points { display: grid; grid-template-columns: repeat(var(--annual-months), minmax(0, 1fr)); gap: 1px; }
+.annual-point { border: 0; padding: 0; border-radius: 3px; background: transparent; cursor: pointer; min-width: 0; color: var(--muted); }
+.annual-point:hover, .annual-point[data-month-selected] { background: #edf3f6; color: var(--navy); }
+.annual-point:focus-visible { outline-offset: -2px; }
+.annual-columns {
+  display: grid;
+  position: relative;
+  height: 65px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin: 5px 2px 3px;
+}
+.annual-columns::before { inset: auto 0 var(--annual-zero) 0; height: 1px; }
+.annual-columns .annual-fill { inset: auto 0 var(--annual-start) 0; height: var(--annual-length); border-radius: 2px; }
+.annual-short-month { display: block; padding-bottom: 4px; font: 9px Roboto, sans-serif; }
+.annual-readout { margin: 0 0 8px; min-height: 2.65em; font-size: 11px; }
+
+@media (max-width: 1100px) {
+  .annual-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .annual-multiples { grid-template-columns: minmax(0, 1fr); }
+  .annual-month-table th:nth-child(2) { width: auto; }
+  .annual-table-scroll .general-matrix-table :is(td, th) { padding-inline: 5px; font-size: 11px; }
+  .annual-table-scroll .general-matrix-table .general-seller-row th { padding-inline-start: 14px; }
+  .annual-seller { grid-template-columns: minmax(96px, 1fr) minmax(42px, 1.15fr) minmax(75px, max-content); gap: 6px; font-size: 11px; }
+}
+@media (pointer: coarse) {
+  .annual-chip, .annual-matrix-control .annual-chip { min-height: 44px; }
+}

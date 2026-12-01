@@ -1,0 +1,14 @@
+.cxpb-result .finance-result-heading { padding: 12px 16px; }
+.cxpb-result .finance-result-heading p { margin-top: 4px; }
+.cxpb-result .table-scroll { max-height: min(26rem, 52dvh); overflow: auto; }
+.cxpb-table { min-width: 100%; }
+.cxpb-table :is(td, th) { padding: 8px 10px; }
+.cxpb-table th { white-space: nowrap; background: var(--white); }
+.cxpb-table thead { position: sticky; top: 0; z-index: 1; }
+.cxpb-table tbody td { text-align: start; }
+.cxpb-table tbody td:has(> .finance-account-toggle) { min-width: 140px; }
+.cxpb-table tbody td[title],
+.cxpb-table tbody td.cxpb-nowrap { text-align: end; white-space: nowrap; }
+.cxpb-table tbody td:first-child { min-width: 165px; }
+.cxpb-result [role="status"]:not(:empty) { padding: 8px 16px; }
+.cxpb-result [role="status"] + .table-scroll { border-top: 1px solid var(--line); }

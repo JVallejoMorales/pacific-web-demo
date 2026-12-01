@@ -1,0 +1,70 @@
+@import url("/pacific-web-demo/compras/static/comparativo-dim.css");
+
+.impo-workspace .sales-inline-filter-grid { align-items: end; }
+
+.impo-dates {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  grid-column: span 2;
+}
+
+.impo-dates legend {
+  padding: 0;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.impo-dates > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+
+.impo-dates label { grid-row: 1; }
+.impo-dates input { grid-row: 2; min-width: 0; }
+
+.impo-workspace .cmp-panel .dim-table-wrap { max-height: 340px; }
+.impo-workspace .dim-table { min-width: 100%; width: max-content; }
+.impo-workspace .dim-table thead th[scope="colgroup"] { text-align: center; }
+.impo-workspace .dim-table tbody th { text-align: start; }
+.impo-workspace .dim-table .numeric { text-align: end; }
+.impo-subtotal { font-weight: 700; background: var(--surface-inset, #f2f5f6); }
+
+.impo-row-toggle {
+  min-width: 22px;
+  height: 22px;
+  margin-inline-end: 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #edf2f5;
+  color: inherit;
+  cursor: pointer;
+}
+
+.impo-chart-body { padding: 8px 16px 16px; }
+.impo-chart-body canvas { width: 100%; height: 230px; }
+.impo-chart-body ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .8rem;
+}
+
+.impo-chart-swatch {
+  display: inline-block;
+  width: .65em;
+  height: .65em;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+}
+
+.impo-workspace [hidden] { display: none; }
+
+@media (max-width: 460px) {
+  .impo-dates { grid-column: auto; }
+}

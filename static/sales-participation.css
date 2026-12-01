@@ -1,0 +1,133 @@
+#salesMain[data-participation-view] > #salesResults,
+#salesMain[data-participation-view] #salesScope { display: none !important; }
+#salesMain[data-participation-view] .sales-general-scope { display: block; }
+
+.participation-base { margin: 12px 0; font-size: 12px; }
+.participation-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.participation-charts .general-chart-card { align-self: start; }
+.sales-participation-view [data-series="participation"] { --participation-color: var(--navy); }
+.sales-participation-view [data-series="margin"] { --participation-color: var(--teal); }
+.sales-participation-view .general-chart-swatch { background: var(--participation-color); }
+
+.participation-scroll { max-height: 27rem; overflow-y: auto; padding: 0 5px 4px; }
+.participation-list { margin: 0; padding: 0; list-style: none; }
+.participation-list li + li { border-top: 1px dashed var(--line); }
+.participation-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2.7fr) var(--participation-value-width);
+  gap: clamp(6px, 1vw, 14px);
+  align-items: center;
+  padding: 8px 6px;
+}
+.participation-axis {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+  color: var(--muted);
+  font-size: 10px;
+}
+.participation-scale { grid-column: 2; height: 1.3em; position: relative; white-space: nowrap; }
+.participation-scale span { position: absolute; transform: translateX(-50%); }
+.participation-scale span:first-child { transform: none; }
+.participation-scale span:last-child { transform: translateX(-100%); }
+.participation-entry {
+  width: 100%;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--navy);
+  text-align: start;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  scroll-margin-block: 28px 4px;
+}
+.participation-entry.is-current { background: #edf3f6; }
+.participation-entry:focus-visible { outline-offset: -2px; }
+.participation-name { overflow-wrap: anywhere; line-height: 1.35; }
+.participation-plot, .participation-values { display: grid; grid-template-rows: repeat(2, 1.15em); gap: 2px; }
+.participation-plot { position: relative; align-items: center; }
+.participation-plot::before {
+  content: '';
+  position: absolute;
+  inset: -1px auto -1px var(--participation-zero);
+  border-left: 1px solid var(--line);
+}
+.participation-track { position: relative; height: 8px; }
+.participation-fill {
+  position: absolute;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--participation-color);
+}
+.participation-values { text-align: end; font-variant-numeric: tabular-nums; }
+.participation-values [data-series] { color: var(--participation-color); }
+
+.participation-family { position: relative; }
+.participation-family summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #cbd7e0;
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  list-style: none;
+}
+.participation-family summary::-webkit-details-marker { display: none; }
+.participation-family summary::after {
+  content: '';
+  flex: 0 0 6px;
+  height: 6px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.participation-family-options {
+  position: absolute;
+  z-index: 3;
+  inset: 100% 0 auto auto;
+  width: max(100%, 13rem);
+  max-width: 80vw;
+  max-height: 17rem;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+  box-shadow: 0 8px 20px #1b345624;
+}
+.participation-family-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.participation-family-options label:hover { background: var(--bg); }
+.sales-inline-filters .participation-family input { flex: none; width: 15px; min-height: 15px; accent-color: var(--navy); }
+
+@media (max-width: 1000px) {
+  .participation-charts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 650px) {
+  .participation-family-options { position: static; width: 100%; }
+}
+@media (pointer: coarse) {
+  .participation-family summary { min-height: 44px; }
+}

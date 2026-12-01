@@ -1,0 +1,45 @@
+#salesMain[data-client-status-view] #salesScope,
+body:has(#salesMain[data-client-status-view]:not([hidden])) :is(#salesBadge,#salesSourceBadge,#salesSidebarSource) { display: none !important; }
+#salesMain[data-client-status-view] .sales-general-scope { display: block; }
+.client-state-filters { margin-top: 0; }
+.client-state-filter-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; }
+.client-state-field { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
+.client-state-field legend { color: var(--muted); font-weight: 700; font-size: 12px; padding-inline: 4px; }
+.client-state-field input[type=search] { width: 100%; min-height: 30px; padding: 5px 7px; margin-bottom: 4px; border: 1px solid var(--line); border-radius: 4px; color: var(--navy); font: inherit; font-size: 12px; }
+.client-state-options { overflow-y: auto; max-height: 6rem; }
+.client-state-options label { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; padding-block: 2px; font-size: 12px; }
+.client-state-options label[hidden] { display: none; }
+.client-state-options input { accent-color: var(--navy); }
+.client-state-directory summary { cursor: pointer; color: var(--teal); }
+.client-state-directory summary label { display: inline-flex; cursor: pointer; }
+.client-state-names { padding-inline-start: 14px; }
+.sales-client-status > .general-context { margin-block: 12px; }
+.client-state-focus { display: flex; align-items: center; gap: 12px; font-size: 12px; margin-bottom: 8px; }
+.client-state-notice:empty, .client-state-focus:empty, .client-state-panels[hidden] { display: none; }
+.client-state-notice { color: var(--muted); font-size: 12px; }
+.client-state-panels { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 14px; }
+.client-state-panels > *, .client-state-aside > * { min-width: 0; }
+.client-state-aside { display: grid; gap: 14px; }
+.client-state-table { max-height: 31rem; }
+.client-state-table .text-btn { white-space: normal; text-align: start; }
+.client-state-table th[scope=row] { min-width: 10rem; }
+.client-state-table th[scope=col] { white-space: nowrap; }
+.client-state-table thead .text-btn { color: var(--muted); font-size: 11px; font-weight: 700; }
+.client-state-table [aria-sort] .text-btn::after { content: '↓'; margin-inline-start: 4px; color: var(--navy); }
+.client-state-table [aria-sort=ascending] .text-btn::after { content: '↑'; }
+.client-state-table tr.is-current { background: #edf3f6; }
+.client-state-table td { text-align: right; font-variant-numeric: tabular-nums; }
+#client-state-sales + .client-state-table td:last-child { text-align: left; }
+.client-state-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.client-state-pagination button:disabled { opacity: .5; cursor: default; }
+.client-state-bars-scroll { overflow: auto; }
+.client-state-bars { display: grid; grid-template-columns: repeat(var(--categories), minmax(64px,1fr)); gap: 4px; }
+.client-state-bar { display: grid; align-content: start; gap: 4px; background: var(--white); color: var(--navy); border: 0; padding: 4px 1px; cursor: pointer; font: inherit; font-size: 10px; overflow-wrap: anywhere; }
+.client-state-bar.is-dimmed { opacity: .4; }
+.client-state-bar:focus-visible, .client-state-bar:hover { background: #edf3f6; }
+.client-state-bar-label { font-variant-numeric: tabular-nums; font-weight: 700; }
+.client-state-track { display: flex; justify-content: center; align-items: end; height: 132px; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #e5ecef calc(25% - 1px) 25%); }
+.client-state-column { width: 22px; height: var(--count-height); border-radius: 4px 4px 0 0; background: var(--navy); }
+@media (max-width: 1450px) { .client-state-filter-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 1020px) { .client-state-panels { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 610px) { .client-state-filter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }

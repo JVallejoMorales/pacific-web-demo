@@ -1,0 +1,62 @@
+#salesMain[data-prevention-view] #salesScope { display: none; }
+#salesMain[data-prevention-view] .sales-general-scope { display: block; }
+.prevention-form { margin-top: 0; }
+.prevention-filters {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.prevention-filter { min-width: 0; margin: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; }
+.prevention-filter legend { color: var(--muted); font-size: 12px; font-weight: 700; padding-inline: 4px; }
+.prevention-filter input[type=search] {
+  width: 100%; min-height: 30px; margin-bottom: 4px; padding: 5px 7px; border: 1px solid var(--line);
+  border-radius: 4px; color: var(--navy); font: inherit; font-size: 12px;
+}
+.prevention-choices { max-height: 5.5rem; overflow-y: auto; }
+.prevention-choices label { display: flex; align-items: center; gap: 6px; color: var(--navy); font-size: 12px; padding-block: 2px; }
+.prevention-choices label[hidden] { display: none; }
+.prevention-choices input { accent-color: var(--navy); }
+.prevention-calendar summary { color: var(--teal); cursor: pointer; }
+.prevention-calendar summary label { display: inline-flex; cursor: pointer; }
+.prevention-branch { padding-inline-start: 1rem; }
+.sales-prevention-view > .general-context { margin-block: 12px; }
+.prevention-status:empty, .prevention-focus:empty, .prevention-panels[hidden] { display: none; }
+.prevention-status { font-size: 12px; color: var(--muted); }
+.prevention-panels { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr); gap: 14px; }
+.prevention-panels > section { min-width: 0; }
+.prevention-table { max-height: 29rem; }
+.prevention-table .text-btn { text-align: start; white-space: normal; }
+.prevention-table thead .text-btn { color: var(--muted); font-size: 11px; font-weight: 700; }
+.prevention-table [aria-sort] .text-btn::after { content: '↓'; margin-inline-start: 4px; color: var(--navy); }
+.prevention-table [aria-sort=ascending] .text-btn::after { content: '↑'; }
+.prevention-table th[scope=row] { min-width: 12rem; }
+.prevention-table .numeric { white-space: nowrap; }
+.prevention-client-row.is-current { background: #edf3f6; }
+.prevention-lag { overflow: hidden; position: relative; min-width: 82px; isolation: isolate; }
+.prevention-lag.is-late { color: #a13025; }
+.prevention-lag.is-within { color: #265e5b; }
+.prevention-lag-bar { position: absolute; inset-block: 22%; inset-inline-start: var(--lag-start); width: var(--lag-width); z-index: -1; border-radius: 3px; }
+.prevention-lag.is-late .prevention-lag-bar { background: #f9dfd8; }
+.prevention-lag.is-within .prevention-lag-bar { background: #e5f1ee; }
+.prevention-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.prevention-pagination button:disabled { opacity: .5; cursor: default; }
+.prevention-focus { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-block: 5px; font-size: 12px; }
+.prevention-documents { max-height: 29rem; overflow: auto; font-size: 12px; }
+.prevention-documents details { border-bottom: 1px dashed var(--line); }
+.prevention-documents summary { cursor: pointer; color: var(--navy); padding-inline-start: 3px; }
+.prevention-documents summary .prevention-detail-line { display: inline-grid; vertical-align: middle; width: calc(100% - 17px); }
+.prevention-detail-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 5px; }
+.prevention-detail-line > span:last-child { font-variant-numeric: tabular-nums; text-align: right; }
+.prevention-doc-children { padding-inline-start: 14px; }
+.prevention-item { color: var(--muted); }
+.prevention-detail-total { position: sticky; bottom: 0; background: #edf3f6; font-weight: 700; color: var(--navy); }
+@media (max-width: 1460px) {
+  .prevention-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1240px) {
+  .prevention-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 730px) {
+  .prevention-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 495px) {
+  .prevention-pagination { justify-content: space-between; }
+}
